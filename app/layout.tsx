@@ -1,6 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
+import StayConnected from "../components/StayConnected";
+import FixedButtons from "../components/FixedButtons";
+import Navigation from "../components/Navigation";
+import SiteFooter from "../components/SiteFooter";
+import PageScripts from "../components/PageScripts";
+import { ix2FallbackStyle } from "../lib/webflow-ix2-style";
 
 export const metadata: Metadata = {
   title: "US United | Homepage",
@@ -36,6 +42,9 @@ export default function RootLayout({
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
+        {/* Webflow IX2 transform fallbacks — preserve initial-state CSS so
+            elements don't flash before JS interactions take over. */}
+        <style dangerouslySetInnerHTML={{ __html: ix2FallbackStyle }} />
         {/* Webflow stylesheets — served as static files from /public so the
             relative url(../images/...) references inside resolve to /images/... */}
         <link rel="stylesheet" href="/webflow-css/normalize.css" />
@@ -43,7 +52,13 @@ export default function RootLayout({
         <link rel="stylesheet" href="/webflow-css/us-united.webflow.css" />
       </head>
       <body>
+        <StayConnected />
+        <FixedButtons />
+        <Navigation />
+
         {children}
+
+        <SiteFooter />
 
         {/* Webflow's w-mod-js / w-mod-touch class injection — must run pre-hydration */}
         <Script id="wf-mod-classes" strategy="beforeInteractive">
@@ -73,8 +88,23 @@ export default function RootLayout({
           {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.agent='plwebflow';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '1049643969208889');fbq('track', 'PageView');`}
         </Script>
 
+        {/* jQuery — required by webflow.js and by inline page scripts */}
+        <Script
+          src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=60ed5f372f8585616735d724"
+          integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0="
+          crossOrigin="anonymous"
+          strategy="beforeInteractive"
+        />
+
         {/* Webflow runtime (interactions, lottie, etc.) */}
         <Script src="/webflow.js" strategy="afterInteractive" />
+
+        {/* Universal page-level inline scripts that originally appeared in
+            every Webflow-exported page (join-form jQuery handler, Klaviyo
+            concert-form handler, bg-video display fix, lottie resize hook,
+            and the .w-webflow-badge hide style). Lifting them here so they
+            run on every route exactly like the source. */}
+        <PageScripts />
       </body>
     </html>
   );
