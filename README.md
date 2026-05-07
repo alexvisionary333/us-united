@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# US United — Next.js Migration
 
-## Getting Started
+Migration of the Webflow-built [us-united.org](https://www.us-united.org) site to Next.js 16 (App Router) on Vercel.
 
-First, run the development server:
+## `_webflow-source/`
+
+This directory is the **raw, unmodified Webflow export** — committed intentionally so the original HTML, CSS, JS, and assets remain available as a reference while pages are ported one-by-one to React. It is not part of the Next.js build (the leading underscore keeps it outside Next's routing) and should not be deleted until the migration is complete and signed off.
+
+Asset directories are also mirrored into `public/` so existing relative paths in the Webflow CSS/HTML (`images/...`, `videos/...`, `fonts/...`, `documents/...`) resolve at runtime:
+
+- `public/images/` ← `_webflow-source/images/`
+- `public/videos/` ← `_webflow-source/videos/`
+- `public/fonts/` ← `_webflow-source/fonts/`
+- `public/documents/` ← `_webflow-source/documents/`
+- `public/webflow-css/` ← `_webflow-source/css/`
+- `public/webflow.js` ← `_webflow-source/js/webflow.js`
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev    # http://localhost:3000
+npm run build  # production build
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
