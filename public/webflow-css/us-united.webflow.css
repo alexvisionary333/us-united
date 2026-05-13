@@ -546,7 +546,7 @@ strong {
   line-height: 1em;
 }
 
-.section.concert-unity {
+.section.unity-seats-unity {
   background-image: url('../images/concert-for-unity.webp');
   background-position: 50%;
   background-repeat: no-repeat;
@@ -560,7 +560,7 @@ strong {
   display: flex;
 }
 
-.section.concert-unity.unity-pledge {
+.section.unity-seats-unity.unity-pledge {
   background-image: url('../images/IMG_1102-1.jpeg');
   background-position: 50% 0;
   background-size: cover;
@@ -727,14 +727,14 @@ strong {
   background-color: #fff;
 }
 
-.unity.concert {
+.unity.unity-seats {
   color: var(--silver);
   background-color: #000;
   transition: background-color .5s;
   left: 0;
 }
 
-.unity.concert:hover {
+.unity.unity-seats:hover {
   color: #000;
   background-color: #fff;
 }
@@ -2433,7 +2433,7 @@ strong {
   inset: 0%;
 }
 
-.concert-header {
+.unity-seats-header {
   z-index: 2;
   color: #fff;
   text-align: left;
@@ -2456,7 +2456,7 @@ strong {
   position: relative;
 }
 
-.concert-header.small-black {
+.unity-seats-header.small-black {
   color: #000;
   flex-direction: column;
   justify-content: center;
@@ -2465,18 +2465,18 @@ strong {
   top: auto;
 }
 
-.concert-header.pledge.in-action {
+.unity-seats-header.pledge.in-action {
   text-align: center;
   margin-bottom: 20px;
   padding-bottom: 30px;
   padding-left: 5%;
 }
 
-.concert-header.pledge.in-action.holiday-spectacular-header {
+.unity-seats-header.pledge.in-action.holiday-spectacular-header {
   margin-bottom: 1vw;
 }
 
-.concert-header.holiday-spectacular-heading, .concert-header.holiday-spectacular-heading-copy {
+.unity-seats-header.holiday-spectacular-heading, .unity-seats-header.holiday-spectacular-heading-copy {
   margin-top: 6vw;
   font-size: 2.9vw;
 }
@@ -3073,7 +3073,7 @@ strong {
   text-decoration: none;
 }
 
-.concert-sub_header {
+.unity-seats-sub-header {
   z-index: 2;
   color: #fff;
   text-align: left;
@@ -3095,7 +3095,7 @@ strong {
   position: relative;
 }
 
-.concert-sub_header.small-black {
+.unity-seats-sub-header.small-black {
   color: #000;
   flex-direction: column;
   justify-content: center;
@@ -3900,7 +3900,7 @@ strong {
   line-height: 1em;
 }
 
-.section-copy.concert-unity {
+.section-copy.unity-seats-unity {
   background-image: url('../images/concert-for-unity.webp');
   background-position: 50%;
   background-repeat: no-repeat;
@@ -3914,7 +3914,7 @@ strong {
   display: flex;
 }
 
-.section-copy.concert-unity.unity-pledge {
+.section-copy.unity-seats-unity.unity-pledge {
   background-image: url('../images/WhatsApp-Image-2025-08-05-at-17.46.10_7e3f8052.jpg');
   background-position: 50% 34%;
   background-size: cover;
@@ -4002,7 +4002,7 @@ strong {
   padding-bottom: 2vw;
 }
 
-.concert-header-copy {
+.unity-seats-header-copy {
   z-index: 2;
   color: #fff;
   text-align: left;
@@ -4025,7 +4025,7 @@ strong {
   position: relative;
 }
 
-.concert-header-copy.small-black {
+.unity-seats-header-copy.small-black {
   color: #000;
   flex-direction: column;
   justify-content: center;
@@ -4034,18 +4034,18 @@ strong {
   top: auto;
 }
 
-.concert-header-copy.pledge.in-action {
+.unity-seats-header-copy.pledge.in-action {
   text-align: center;
   margin-bottom: 20px;
   padding-bottom: 30px;
   padding-left: 5%;
 }
 
-.concert-header-copy.pledge.in-action.holiday-spectacular-header {
+.unity-seats-header-copy.pledge.in-action.holiday-spectacular-header {
   margin-bottom: 1vw;
 }
 
-.concert-header-copy.holiday-spectacular-heading, .concert-header-copy.holiday-spectacular-heading-copy {
+.unity-seats-header-copy.holiday-spectacular-heading, .unity-seats-header-copy.holiday-spectacular-heading-copy {
   margin-top: 6vw;
   font-size: 2.9vw;
 }
@@ -4483,7 +4483,7 @@ strong {
     margin-left: 200px;
   }
 
-  .concert-header.pledge.in-action {
+  .unity-seats-header.pledge.in-action {
     text-align: center;
   }
 
@@ -4542,7 +4542,7 @@ strong {
     height: 80vh;
   }
 
-  .concert-header-copy.pledge.in-action {
+  .unity-seats-header-copy.pledge.in-action {
     text-align: center;
   }
 
@@ -4627,7 +4627,7 @@ strong {
     padding-bottom: 14vw;
   }
 
-  .section.concert-unity {
+  .section.unity-seats-unity {
     height: 90vh;
   }
 
@@ -4651,7 +4651,7 @@ strong {
     padding-right: 2vw;
   }
 
-  .unity.action, .unity.concert {
+  .unity.action, .unity.unity-seats {
     border-radius: 15px;
   }
 
@@ -5019,7 +5019,7 @@ strong {
     grid-template-columns: repeat(auto-fit, minmax(250px, .5fr));
   }
 
-  .concert-header {
+  .unity-seats-header {
     font-size: 7vw;
   }
 
@@ -5156,7 +5156,7 @@ strong {
     height: 2vw;
   }
 
-  .concert-sub_header {
+  .unity-seats-sub-header {
     font-size: 7vw;
   }
 
@@ -5275,7 +5275,7 @@ strong {
     padding-bottom: 14vw;
   }
 
-  .section-copy.concert-unity {
+  .section-copy.unity-seats-unity {
     height: 90vh;
   }
 
@@ -5289,7 +5289,7 @@ strong {
     padding-bottom: 14vw;
   }
 
-  .concert-header-copy {
+  .unity-seats-header-copy {
     font-size: 7vw;
   }
 }
@@ -5341,7 +5341,7 @@ strong {
     padding-bottom: 15vw;
   }
 
-  .section.concert-unity {
+  .section.unity-seats-unity {
     height: 80vh;
   }
 
@@ -5632,7 +5632,7 @@ strong {
     height: 280px;
   }
 
-  .concert-header {
+  .unity-seats-header {
     font-size: 8vw;
   }
 
@@ -5741,7 +5741,7 @@ strong {
     height: 3vw;
   }
 
-  .concert-sub_header {
+  .unity-seats-sub-header {
     font-size: 8vw;
   }
 
@@ -5863,7 +5863,7 @@ strong {
     padding-bottom: 15vw;
   }
 
-  .section-copy.concert-unity {
+  .section-copy.unity-seats-unity {
     height: 80vh;
   }
 
@@ -5878,7 +5878,7 @@ strong {
     padding-bottom: 16vw;
   }
 
-  .concert-header-copy {
+  .unity-seats-header-copy {
     font-size: 8vw;
   }
 
@@ -5967,7 +5967,7 @@ strong {
     padding-top: 25vw;
   }
 
-  .section.concert-unity {
+  .section.unity-seats-unity {
     height: 100vh;
   }
 
@@ -6363,7 +6363,7 @@ strong {
     width: 100%;
   }
 
-  .concert-header {
+  .unity-seats-header {
     margin-bottom: 5vw;
     font-size: 9vw;
   }
@@ -6560,7 +6560,7 @@ strong {
     height: 5vw;
   }
 
-  .concert-sub_header {
+  .unity-seats-sub-header {
     margin-bottom: 5vw;
     font-size: 9vw;
   }
@@ -6665,7 +6665,7 @@ strong {
     padding-top: 25vw;
   }
 
-  .section-copy.concert-unity {
+  .section-copy.unity-seats-unity {
     height: 100vh;
   }
 
@@ -6683,12 +6683,12 @@ strong {
     height: 50vh;
   }
 
-  .concert-header-copy {
+  .unity-seats-header-copy {
     margin-bottom: 5vw;
     font-size: 9vw;
   }
 
-  .concert-header-copy.holiday-spectacular-heading-copy {
+  .unity-seats-header-copy.holiday-spectacular-heading-copy {
     font-size: 18px;
   }
 

@@ -1,5 +1,6 @@
 import Script from "next/script";
 import type { Metadata } from "next";
+import { getSiteConfig } from "../../lib/data";
 
 const pageDescription = "We ask Americans to take just 30 minutes, once per month, to join a small group conversation around a thought-provoking topic provided by US United. Join the dialogue and break out of your daily routine and box to re-engage and reconnect with those with different backgrounds from our own.";
 
@@ -79,6 +80,8 @@ const videoPlayerScript = `
 `;
 
 export default function ThirtyForUsPage() {
+  const cfg = getSiteConfig()["30_for_us"];
+  const nextSession = `NEXT SESSION: ${cfg.next_session_date}, ${cfg.next_session_time_edt} / ${cfg.next_session_time_cdt} / ${cfg.next_session_time_mdt} or ${cfg.next_session_time_pdt}`;
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: headStyle }} />
@@ -99,7 +102,7 @@ export default function ThirtyForUsPage() {
           <a href="#footer" className="btn_fixed join w-button">join us</a>
         </div>
         <div className="text-block-11 text-block-12 text-block-13 text-block-14">
-          <strong>NEXT SESSION: May 7th, 4pm EDT / 3 CDT / 2 MDT or 1 PDT</strong>
+          <strong>{nextSession}</strong>
         </div>
       </section>
 

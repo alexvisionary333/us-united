@@ -151,9 +151,9 @@ export default function HolidaySpectacularPage() {
         </div>
       </section>
 
-      <section className="section concert-unity unity-pledge">
+      <section className="section unity-seats-unity unity-pledge">
         <div className="overlay_2"></div>
-        <h2 className="concert-header holiday-spectacular-heading">
+        <h2 className="unity-seats-header holiday-spectacular-heading">
           Sixth Annual Holiday GIVING Spectacular<br />
           DECEMBER 13, 2025
         </h2>
@@ -239,7 +239,7 @@ export default function HolidaySpectacularPage() {
       </div>
 
       <section className="section holiday-spectacular-locations">
-        <div className="concert-header pledge in-action holiday-spectacular-header">2025 LOCATIONS (and growing)</div>
+        <div className="unity-seats-header pledge in-action holiday-spectacular-header">2025 LOCATIONS (and growing)</div>
         <div className="locations-column w-richtext">
           <p><strong className="locations-state">ALABAMA</strong></p>
           <p className="locations-county"><strong>Jefferson County, AL / Birmingham</strong></p>
@@ -291,12 +291,12 @@ export default function HolidaySpectacularPage() {
       </section>
 
       <section className="section holiday-spectacular-sponsors-section">
-        <div className="concert-header pledge in-action"></div>
+        <div className="unity-seats-header pledge in-action"></div>
         <div className="w-layout-blockcontainer holiday-spectacular-sponsors w-container"></div>
       </section>
 
       <section className="section who-we-are-_-new">
-        <div className="concert-header pledge in-action">Unity in Action</div>
+        <div className="unity-seats-header pledge in-action">Unity in Action</div>
         <div className="news-collection margins">
           <div className="img_feature">
             <div className="news-item">

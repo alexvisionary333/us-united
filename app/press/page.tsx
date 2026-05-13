@@ -1,84 +1,211 @@
 import type { Metadata } from "next";
+import { getPress, type PressItem } from "../../lib/data";
 
 export const metadata: Metadata = {
-  title: "Press",
+  title: "Press | US United",
+  description: "Coverage and announcements from US United.",
 };
 
-export default function PressPage() {
+function PressRow({ item }: { item: PressItem }) {
+  const hasUrl = !!item.url;
+  const rowStyle: React.CSSProperties = {
+    display: "flex",
+    alignItems: "center",
+    gap: 32,
+    padding: "30px 6%",
+    borderBottom: "1px solid rgba(255,255,255,0.15)",
+    color: "#fff",
+    textDecoration: "none",
+    opacity: hasUrl ? 1 : 0.5,
+    flexWrap: "wrap",
+  };
+
+  const titleEl = (
+    <div
+      style={{
+        fontFamily: '"Futurastd Condensed", sans-serif',
+        fontWeight: 700,
+        fontSize: "clamp(18px, 2vw, 28px)",
+        letterSpacing: "0.04em",
+        textTransform: "uppercase",
+        lineHeight: 1.2,
+        flex: "1 1 0",
+        minWidth: 240,
+        overflowWrap: "break-word",
+        wordBreak: "break-word",
+      }}
+    >
+      {item.title}
+    </div>
+  );
+
+  const metaEl = (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: 24,
+        flexShrink: 0,
+        flexGrow: 0,
+        flexBasis: "auto",
+      }}
+    >
+      <div
+        style={{
+          fontFamily: '"Futurastd book", sans-serif',
+          fontSize: 15,
+          letterSpacing: "0.04em",
+          textTransform: "uppercase",
+          opacity: 0.85,
+          whiteSpace: "nowrap",
+        }}
+      >
+        {item.outlet}
+      </div>
+      {hasUrl ? (
+        <span className="btn" style={{ whiteSpace: "nowrap" }}>Read →</span>
+      ) : (
+        <span
+          style={{
+            fontFamily: '"Futurastd book", sans-serif',
+            fontSize: 14,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            opacity: 0.7,
+            whiteSpace: "nowrap",
+          }}
+        >
+          Coming soon
+        </span>
+      )}
+    </div>
+  );
+
+  if (hasUrl) {
+    const isInternal = item.url!.startsWith("/");
+    return (
+      <a
+        href={item.url!}
+        target={isInternal ? undefined : "_blank"}
+        rel={isInternal ? undefined : "noopener noreferrer"}
+        style={rowStyle}
+      >
+        {titleEl}
+        {metaEl}
+      </a>
+    );
+  }
   return (
-    <section id="news" className="section press">
-      <div className="section-header">PRESS</div>
-      <div className="news-collection w-dyn-list">
-        <div role="list" className="news-list w-dyn-items">
-          <div role="listitem" className="collection-item-2 w-dyn-item">
+    <div style={rowStyle} aria-disabled="true">
+      {titleEl}
+      {metaEl}
+    </div>
+  );
+}
+
+function PressGroup({ heading, items }: { heading: string; items: PressItem[] }) {
+  if (items.length === 0) return null;
+  return (
+    <div style={{ marginBottom: "5vw" }}>
+      <h3
+        className="section-header"
+        style={{
+          textAlign: "left",
+          paddingLeft: "6%",
+          paddingRight: "6%",
+          fontSize: "clamp(22px, 2.4vw, 32px)",
+          marginBottom: 0,
+        }}
+      >
+        {heading}
+      </h3>
+      <div style={{ borderTop: "1px solid rgba(255,255,255,0.15)" }}>
+        {items.map((item) => (
+          <PressRow key={`${item.type}-${item.title}`} item={item} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function PressPage() {
+  const all = getPress();
+  const releases = all.filter((p) => p.type === "press-release");
+  const coverage = all.filter((p) => p.type === "media-coverage");
+
+  return (
+    <>
+      {/* HERO — moderate height for a content index page, purple bg. */}
+      <section
+        className="section"
+        style={{
+          backgroundColor: "#6624ee",
+          minHeight: "40vh",
+          padding: "8vw 0 4vw",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignItems: "flex-start",
+        }}
+      >
+        <h2 className="unity-seats-header">PRESS</h2>
+        <p
+          className="cap-paragraph"
+          style={{
+            position: "relative",
+            zIndex: 2,
+            color: "#fff",
+            textAlign: "left",
+            paddingLeft: "6%",
+            paddingRight: "6%",
+            marginTop: "1vw",
+            maxWidth: 900,
+          }}
+        >
+          Coverage and announcements from US United.
+        </p>
+      </section>
+
+      {/* PRESS RELEASES + MEDIA COVERAGE — purple section, listing groups. */}
+      <section
+        className="section"
+        style={{
+          backgroundColor: "#6624ee",
+          paddingTop: "4vw",
+          paddingBottom: "6vw",
+        }}
+      >
+        <PressGroup heading="PRESS RELEASES" items={releases} />
+        <PressGroup heading="MEDIA COVERAGE" items={coverage} />
+      </section>
+
+      {/* PRESS INQUIRIES — dark final block. */}
+      <section
+        className="section"
+        style={{
+          backgroundColor: "#000",
+          paddingTop: "8vw",
+          paddingBottom: "8vw",
+          textAlign: "center",
+        }}
+      >
+        <div className="section-header">PRESS INQUIRIES</div>
+        <div className="container w-container">
+          <p
+            className="cap-paragraph"
+            style={{ color: "#fff", textAlign: "center" }}
+          >
+            For media inquiries, contact{" "}
             <a
-              data-w-id="5ef62f4f-acf7-4452-e086-58133b46a5ec"
-              style={{ opacity: 0 }}
-              href="#"
-              className="press-link w-inline-block"
+              href="mailto:info@us-united.org"
+              className="btn"
+              style={{ display: "inline-block" }}
             >
-              <img
-                alt=""
-                loading="lazy"
-                width="60"
-                src=""
-                className="news-image w-dyn-bind-empty"
-              />
-              <div className="press-detaild">
-                <div className="news-date w-dyn-bind-empty"></div>
-                <h3 className="heading-5 w-dyn-bind-empty"></h3>
-                <div className="source-wrapper">
-                  <div className="text-block-4">Via</div>
-                  <div className="source w-dyn-bind-empty"></div>
-                </div>
-                <div className="btn_read">
-                  <div>Read →</div>
-                </div>
-              </div>
+              info@us-united.org
             </a>
-          </div>
+          </p>
         </div>
-        <div className="w-dyn-empty">
-          <div>No items found.</div>
-        </div>
-      </div>
-      <div className="fixed-buttons">
-        <a href="#footer" className="btn_fixed join w-button">join us</a>
-      </div>
-      <div className="fixed-buttons">
-        <a href="#footer" className="btn_fixed join w-button">join us</a>
-      </div>
-      <div className="stay-connected">
-        <img src="/images/stay-connected.svg" loading="lazy" alt="" className="image-11" />
-        <a
-          href="https://www.tiktok.com/@us_united?_t=8jh1npCRGpa&_r=1"
-          target="_blank"
-          className="btn_social w-inline-block"
-        >
-          <img src="/images/tik-tok-logo.svg" loading="lazy" alt="" className="icn_social" />
-        </a>
-        <a
-          href="https://www.facebook.com/USUnitedOrg"
-          target="_blank"
-          className="btn_social w-inline-block"
-        >
-          <img src="/images/icn_facebook.svg" loading="lazy" alt="Facebook" className="icn_social" />
-        </a>
-        <a
-          href="https://www.instagram.com/US_United_Org/"
-          target="_blank"
-          className="btn_social w-inline-block"
-        >
-          <img src="/images/icn_instagram.svg" loading="lazy" alt="Instagram" className="icn_social" />
-        </a>
-        <a
-          href="https://twitter.com/US_United_Org"
-          target="_blank"
-          className="btn_social w-inline-block"
-        >
-          <img src="/images/x-logo.svg" loading="lazy" alt="" className="icn_social" />
-        </a>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

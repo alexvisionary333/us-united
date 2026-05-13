@@ -111,7 +111,7 @@ export default function NationalUnityDayPage() {
       </section>
 
       <section className="section who-we-are-_-new">
-        <div className="concert-header pledge in-action">Unity Pledge in Action</div>
+        <div className="unity-seats-header pledge in-action">Unity Pledge in Action</div>
         <div className="news-collection margins">
           <div className="news-list">
             <div className="news-item">

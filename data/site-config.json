@@ -1,0 +1,15 @@
+{
+  "30_for_us": {
+    "next_session_date": "May 7th",
+    "next_session_time_edt": "4pm EDT",
+    "next_session_time_cdt": "3 CDT",
+    "next_session_time_mdt": "2 MDT",
+    "next_session_time_pdt": "1 PDT",
+    "_locations_in_codebase": [
+      "app/page.tsx — homepage 30 for US block",
+      "app/30-for-us/page.tsx — main 30 for US page",
+      "app/30-for-us/events/page.tsx — events page"
+    ],
+    "_instructions": "To update the next session date for 30 for US, edit the values above. Every place on the site that displays this date reads from this file."
+  }
+}

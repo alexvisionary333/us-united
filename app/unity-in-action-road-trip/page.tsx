@@ -151,48 +151,112 @@ export default function UnityInActionRoadTripPage() {
         </div>
       </section>
 
-      <section className="section-copy concert-unity unity-pledge">
+      <section
+        className="section-copy unity-seats-unity unity-pledge"
+        style={{ height: "auto", minHeight: "70vh" }}
+      >
         <a id="HOME-PAGE" href="/" className="button-6 w-button">HOME PAGE</a>
         <div className="overlay_2-copy">
           <div className="overlay-video"></div>
         </div>
-        <h2 className="concert-header-copy holiday-spectacular-heading-copy">
+        <h2 className="unity-seats-header-copy holiday-spectacular-heading-copy">
           Unity in Action Road Trip<br />
           Summer 2025
         </h2>
       </section>
 
-      <div className="videos-wrapper margin-top test">
-        <div className="section video video-content">
-          <p className="paragraph-5">
-            US United traveled across America in the summer of 2025 to meet with members of our Sheriffs Unity Network (SUN) and hundreds of Americans to capture inspirational stories of commUNITY and provide us all a playbook to reunite our country.<br /><br />
-            We are turning our trip into a documentary film to share the inspiring stories we heard from  amaing Americans and the surprising discoveries revealing the truth about unity in America.  Follow us for updates on our Fall release and screenings.{" "}
+      {/* Road trip narrative + three YouTube Shorts recap embeds.
+          Shorts are 9:16 (padding-top 177.78%). 3-column grid on desktop,
+          single column on mobile via grid-template-columns with minmax. */}
+      <section
+        className="section"
+        style={{
+          backgroundColor: "#6624ee",
+          paddingTop: "6vw",
+          paddingBottom: "6vw",
+        }}
+      >
+        <div className="container w-container">
+          <p
+            className="paragraph-5"
+            style={{ marginLeft: 0, marginRight: 0, marginBottom: "3vw" }}
+          >
+            US United traveled across America in the summer of 2025 to meet
+            with members of our Sheriffs Unity Network (SUN) and hundreds of
+            Americans to capture inspirational stories of commUNITY and
+            provide us all a playbook to reunite our country.
           </p>
-        </div>
-        <div className="section video no-padding">
-          <img
-            src="/images/thumbnail_3-1.png"
-            loading="lazy"
-            sizes="(max-width: 720px) 100vw, 720px"
-            srcSet="/images/thumbnail_3-1-p-500.png 500w, /images/thumbnail_3-1.png 720w"
-            alt=""
-            className="video-thumbnail-copy"
+
+          {/* Three 9:16 Shorts, capped at 280px wide each, centered.
+              Single column at <= 768px wraps to one centered column
+              capped at 320px. */}
+          <style
+            dangerouslySetInnerHTML={{
+              __html: `
+                .road-trip-videos {
+                  display: grid;
+                  grid-template-columns: repeat(3, minmax(0, 280px));
+                  gap: 24px;
+                  justify-content: center;
+                }
+                @media (max-width: 768px) {
+                  .road-trip-videos {
+                    grid-template-columns: 1fr;
+                    max-width: 320px;
+                    margin-left: auto;
+                    margin-right: auto;
+                  }
+                }
+              `,
+            }}
           />
-          <a href="#" className="video-unity w-inline-block w-lightbox">
-            <img
-              src="https://uploads-ssl.webflow.com/6031208f0f36e89ea9d3a536/6032e28d143e8e31a8cc1fc5_icn_play.svg"
-              loading="lazy"
-              alt=""
-              className="image-2"
-            />
-            <script
-              type="application/json"
-              className="w-json"
-              dangerouslySetInnerHTML={{ __html: lightboxJson }}
-            />
-          </a>
+          <div className="road-trip-videos">
+            {[
+              { title: "Full Road Trip Recap", id: "96frM5pSAqs" },
+              { title: "First Block — South", id: "CWOCPfJ_Piw" },
+              { title: "Second Block — Northeast", id: "JFEPH-BlB90" },
+            ].map((v) => (
+              <div key={v.id}>
+                <h3
+                  className="unity-seats-header"
+                  style={{
+                    textAlign: "center",
+                    fontSize: "clamp(16px, 1.6vw, 22px)",
+                    marginTop: 0,
+                    marginBottom: 12,
+                    paddingLeft: 0,
+                    paddingRight: 0,
+                  }}
+                >
+                  {v.title}
+                </h3>
+                <div
+                  className="w-video w-embed"
+                  style={{
+                    position: "relative",
+                    paddingTop: "177.78%",
+                    backgroundColor: "#1a1a1a",
+                  }}
+                >
+                  <iframe
+                    src={`https://www.youtube.com/embed/${v.id}`}
+                    title={v.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      width: "100%",
+                      height: "100%",
+                      border: 0,
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
       <div data-w-id="b172d0f6-bc19-576b-ef44-57c286a0fc94" className="section news">
         <div className="section-header">NEWS</div>
@@ -248,7 +312,7 @@ export default function UnityInActionRoadTripPage() {
       </section>
 
       <section className="section holiday-spectacular-sponsors-section">
-        <div className="concert-header pledge in-action">follow us</div>
+        <div className="unity-seats-header pledge in-action">follow us</div>
         <div className="w-layout-hflex flex-block">
           <div className="w-layout-hflex flex-block-5">
             <a href="https://www.instagram.com/US_United_Org/" target="_blank" className="follow w-inline-block">
@@ -282,7 +346,7 @@ export default function UnityInActionRoadTripPage() {
       </section>
 
       <section className="section who-we-are-_-new">
-        <div className="concert-header pledge in-action">Unity in Action</div>
+        <div className="unity-seats-header pledge in-action">Unity in Action</div>
         <div className="news-collection margins">
           <div className="news-list">
             <div className="news-item">

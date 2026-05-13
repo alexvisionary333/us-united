@@ -1,4 +1,58 @@
 import Script from "next/script";
+import InitialsAvatar from "../components/InitialsAvatar";
+import TeamHeaderCard from "../components/TeamHeaderCard";
+import {
+  getManagement,
+  getChampions,
+  getSiteConfig,
+  type Person,
+} from "../lib/data";
+
+function TeamMemberCard({ person }: { person: Person }) {
+  return (
+    <div role="listitem" className="member w-dyn-item">
+      <div className="member_link w-inline-block">
+        {person.photo ? (
+          // Photo is set: render only .bg-img with the real image.
+          // .header-bg is omitted because its CSS-default background-image
+          // is Webflow's "broken-image X" placeholder SVG which would
+          // stack on top of .bg-img (z-index -1) and visually replace
+          // the photo. encodeURI percent-encodes spaces/special chars
+          // in the filename so CSS url() resolves correctly.
+          <div
+            className="bg-img"
+            style={{ backgroundImage: `url("${encodeURI(person.photo)}")` }}
+          />
+        ) : (
+          // No photo: fall back to the InitialsAvatar instead of the
+          // Webflow X placeholder. .header-bg stays omitted; the
+          // InitialsAvatar fills the photo region itself.
+          <InitialsAvatar name={person.name} />
+        )}
+        <div className="text-wrapper">
+          <div className="name founder">{person.name}</div>
+          <div className="role founder">{person.title}</div>
+          {person.linkedin ? (
+            <a
+              href={person.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${person.name} on LinkedIn`}
+              className="linkedin-icon"
+            >
+              <img
+                src="/images/linkedin.svg"
+                loading="lazy"
+                alt="LinkedIn"
+                className="linkedin-img"
+              />
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 const wEmbedStyle = `
 .text-outline {
@@ -105,6 +159,10 @@ player.on('pause', function() {
 `;
 
 export default function Home() {
+  const management = getManagement();
+  const champions = getChampions();
+  const cfg = getSiteConfig()["30_for_us"];
+  const nextSession = `NEXT SESSION: ${cfg.next_session_date}, ${cfg.next_session_time_edt} / ${cfg.next_session_time_cdt} / ${cfg.next_session_time_mdt} or ${cfg.next_session_time_pdt}`;
   return (
     <>
       <div className="w-embed">
@@ -275,9 +333,18 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="concert-1" className="section concert-unity">
+      <section
+        id="unity-seats"
+        className="section unity-seats-unity"
+        style={{
+          backgroundImage:
+            'url("/images/uploads/unity-seats/Unity%20seats%20football.webp")',
+          backgroundPosition: "center",
+          backgroundSize: "cover",
+        }}
+      >
         <div className="overlay_2"></div>
-        <h2 className="concert-header">
+        <h2 className="unity-seats-header">
           UNITY SEATS<br />
           Sports + music bring us together and demonstrate the power of unity
         </h2>
@@ -360,36 +427,43 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="concert-sub_header">
+        <div className="unity-seats-sub-header">
           the america 250 sports unity tour
+        </div>
+        {/* z-index lifts the link above .overlay_2 (z-index 1) which
+            covers the whole section and otherwise swallows clicks. */}
+        <div className="see-all" style={{ zIndex: 3 }}>
+          <a
+            href="/unity-seats"
+            className="btn"
+            style={{ position: "relative", zIndex: 3 }}
+          >
+            Learn more about Unity Seats  →
+          </a>
         </div>
       </section>
 
       <div className="videos-wrapper">
-        <div className="section video">
-          <div className="btn_trailer"></div>
+        {/* LEFT — US United Overview YouTube embed (replaces the prior
+            us_united_poster.jpg lightbox). Wrapped in the same
+            .section.video column so the two-column layout doesn't shift;
+            iframe is absolute-positioned to fill the column. */}
+        <div className="section video" style={{ position: "relative" }}>
           <div className="overlay-video"></div>
-          <img
-            src="/images/us_united_poster.jpg"
-            loading="lazy"
-            sizes="100vw"
-            srcSet="/images/us_united_poster-p-500.jpeg 500w, /images/us_united_poster-p-800.jpeg 800w, /images/us_united_poster.jpg 1048w"
-            alt=""
-            className="video-thumbnail"
+          <iframe
+            src="https://www.youtube.com/embed/P1QE9_zJiak"
+            title="US United Overview"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowFullScreen
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              border: 0,
+              zIndex: 2,
+            }}
           />
-          <a href="#" className="video-unity w-inline-block w-lightbox">
-            <img
-              src="https://uploads-ssl.webflow.com/6031208f0f36e89ea9d3a536/6032e28d143e8e31a8cc1fc5_icn_play.svg"
-              loading="lazy"
-              alt=""
-              className="image-2"
-            />
-            <script
-              type="application/json"
-              className="w-json"
-              dangerouslySetInnerHTML={{ __html: lightbox1Json }}
-            />
-          </a>
         </div>
         <div className="section video">
           <div className="btn_trailer"></div>
@@ -511,7 +585,7 @@ export default function Home() {
           <a
             data-w-id="fb730f8f-a05a-95e8-1095-4bdd07d16213"
             style={{ opacity: 0 }}
-            href="/unity-in-action"
+            href="/us-national-unity-day"
             className="unity action w-inline-block"
           >
             <div className="unity-title">
@@ -523,8 +597,8 @@ export default function Home() {
           <a
             data-w-id="fb730f8f-a05a-95e8-1095-4bdd07d1621b"
             style={{ opacity: 0 }}
-            href="#concert-1"
-            className="unity concert w-inline-block"
+            href="/unity-seats"
+            className="unity unity-seats w-inline-block"
           >
             <div className="unity-title">
               <span className="text-outline outline-white">UNITY SEATS</span>
@@ -568,7 +642,7 @@ export default function Home() {
           </a>
         </div>
         <div className="text-block-11 text-block-12 text-block-13 text-block-14">
-          <strong>NEXT SESSION: May 7th, 4pm EDT / 3 CDT / 2 MDT or 1 PDT</strong>
+          <strong>{nextSession}</strong>
         </div>
       </section>
 
@@ -586,34 +660,24 @@ export default function Home() {
       </div>
 
       <section id="who-we-are-2" className="section who-we-are-_-new">
-        <div className="section-header-copy">JOIN TEAM US</div>
         <div className="div-block-7">
           <div className="team-collection padding-bottom w-dyn-list">
             <div role="list" className="team-grid w-dyn-items">
-              <div role="listitem" className="member w-dyn-item">
-                <a href="#" className="member_link w-inline-block">
-                  <div className="header-bg"></div>
-                  <div className="bg-img"></div>
-                  <div className="text-wrapper">
-                    <div className="name founder w-dyn-bind-empty"></div>
-                    <div className="role founder w-dyn-bind-empty"></div>
-                    <div className="linkedin-icon">
-                      <img
-                        src="/images/linkedin.svg"
-                        loading="lazy"
-                        alt=""
-                        className="linkedin-img"
-                      />
-                    </div>
-                  </div>
-                </a>
-                <div id="bio" className="bio-wrapper">
-                  <div className="rich-text-block w-dyn-bind-empty w-richtext"></div>
-                </div>
-              </div>
+              <TeamHeaderCard heading="MANAGEMENT & BOARD" />
+              {management.map((person) => (
+                <TeamMemberCard key={person.name} person={person} />
+              ))}
             </div>
-            <div className="w-dyn-empty">
-              <div>No items found.</div>
+          </div>
+        </div>
+
+        <div className="div-block-7">
+          <div className="team-collection padding-bottom w-dyn-list">
+            <div role="list" className="team-grid w-dyn-items">
+              <TeamHeaderCard heading="US UNITED CHAMPIONS" />
+              {champions.map((person) => (
+                <TeamMemberCard key={person.name} person={person} />
+              ))}
             </div>
           </div>
         </div>
