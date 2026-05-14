@@ -10,7 +10,7 @@ export default function SocialChannelsPage() {
       <section className="section social-channels">
         <div className="heading-div">
           <h2 className="unity-heading">unity channels</h2>
-          <img src="/images/arrow.svg" loading="lazy" alt="" className="arrow" />
+          <img src="/images/arrow.svg" loading="lazy" alt="" aria-hidden="true" className="arrow" />
         </div>
         <div className="w-layout-grid grid-2">
           <a
@@ -19,7 +19,7 @@ export default function SocialChannelsPage() {
             target="_blank"
             className="social-card w-inline-block"
           >
-            <img src="/images/tik-tok-logo.svg" loading="lazy" alt="" className="icn_social-copy" />
+            <img src="/images/tik-tok-logo.svg" loading="lazy" alt="TikTok" className="icn_social-copy" />
           </a>
           <a
             id="w-node-_72485e37-6dda-82ff-49a3-4fc9be6733af-418fa424"
@@ -43,7 +43,7 @@ export default function SocialChannelsPage() {
             target="_blank"
             className="social-card w-inline-block"
           >
-            <img src="/images/x-logo.svg" loading="lazy" alt="" className="icn_social-copy" />
+            <img src="/images/x-logo.svg" loading="lazy" alt="X (Twitter)" className="icn_social-copy" />
           </a>
         </div>
       </section>

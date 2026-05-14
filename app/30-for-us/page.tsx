@@ -1,4 +1,3 @@
-import Script from "next/script";
 import type { Metadata } from "next";
 import { getSiteConfig } from "../../lib/data";
 
@@ -23,62 +22,6 @@ const headStyle = `
 }
 `;
 
-const videoPlayerStyle = `
-  .video-player {
-    position: relative;
-  }
-  .video-player video {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16/9;
-  }
-  .video-controls {
-    height: 100px;
-    width: 100px;
-    position: absolute;
-    top: 50%;
-    left:50%;
-    transform: translate(-50%, -50%);
-    z-index: 1000;
-    cursor: pointer;
-  }
-  .video-controls.hide {
-    visibility:hidden;
-  }
-  .video-controls-pause {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 60px;
-    cursor: pointer;
-    z-index: 1000;
-  }
-  .video-controls-pause.hide {
-    visibility:hidden;
-  }
-  .video-controls-pause svg {
-    margin-left: 20px;
-  }
-`;
-
-const videoPlayerScript = `
-  var videoPlayer = document.querySelector('.us-thirty-video');
-  var videoControls = document.querySelector('.video-controls');
-  var pauseControl = document.querySelector('.video-controls-pause');
-  if (videoPlayer && videoControls && pauseControl) {
-    videoControls.addEventListener('click', function(){
-      videoPlayer.play();
-      this.classList.add('hide');
-      pauseControl.classList.remove('hide');
-    });
-    pauseControl.addEventListener('click', function(){
-      videoPlayer.pause();
-      videoControls.classList.remove('hide');
-      this.classList.add('hide');
-    });
-  }
-`;
-
 export default function ThirtyForUsPage() {
   const cfg = getSiteConfig()["30_for_us"];
   const nextSession = `NEXT SESSION: ${cfg.next_session_date}, ${cfg.next_session_time_edt} / ${cfg.next_session_time_cdt} / ${cfg.next_session_time_mdt} or ${cfg.next_session_time_pdt}`;
@@ -88,7 +31,7 @@ export default function ThirtyForUsPage() {
 
       <section id="30-for-us" className="section mission">
         <div className="container w-container">
-          <img src="/images/usunited_logo_updated.svg" loading="lazy" width="448" alt="" className="image-12" />
+          <img src="/images/usunited_logo_updated.svg" loading="lazy" width="448" alt="US United" className="image-12" />
           <h1 className="heading-10 _30-for-us">
             Take just 30 minutes.<br />
             Once a month.<br />
@@ -136,7 +79,7 @@ export default function ThirtyForUsPage() {
           loading="lazy"
           sizes="100vw"
           srcSet="/images/us_30_image-p-500.jpeg 500w, /images/us_30_image-p-800.jpeg 800w, /images/us_30_image-p-1080.jpeg 1080w, /images/us_30_image-p-1600.jpeg 1600w, /images/us_30_image-p-2000.jpeg 2000w, /images/us_30_image-p-2600.jpeg 2600w, /images/us_30_image.jpg 2880w"
-          alt=""
+          alt="Americans gathered in conversation for 30 For US"
         />
       </section>
 
@@ -184,73 +127,6 @@ export default function ThirtyForUsPage() {
         </div>
       </section>
 
-      <section id="our-mission" data-w-id="e6a5a519-55f9-0e65-fa65-1a34bb7c5862" className="section mission black">
-        <div className="container w-container">
-          <h1 data-w-id="e6a5a519-55f9-0e65-fa65-1a34bb7c5865" className="heading-10 _30-for-us">Unity in action</h1>
-          <div data-w-id="1438e7d1-eb5e-96e7-27fa-4639d9948394" className="text-block-8 black">
-            If you miss a session or want to experience more, we will release the 30 For US video and podcast led by Sheriff Swanson and Ken Nwadike, Jr. along with their special guests.  Our Founders will demonstrate unity  in action!
-          </div>
-        </div>
-      </section>
-
-      <section id="our-mission" data-w-id="ae01ac01-0bfa-8d63-d364-3539d10a4b03" className="section mission">
-        <div className="container w-container">
-          <h3 className="heading-12">Watch</h3>
-          <div className="html-embed w-embed w-script">
-            <style dangerouslySetInnerHTML={{ __html: videoPlayerStyle }} />
-            <div className="video-player">
-              <div className="video-controls">
-                <svg width="114" height="114" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="57" cy="57" r="57" fill="#F57C25"></circle>
-                  <path d="M79 57.5 46.75 76.12V38.88L79 57.5Z" fill="#fff"></path>
-                </svg>
-              </div>
-              <div className="video-controls-pause hide">
-                <svg width="50" height="50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="25" cy="25" r="25" fill="#F57C25"></circle>
-                  <path fill="#fff" d="M18 17h6v16h-6zM27 17h6v16h-6z"></path>
-                </svg>
-              </div>
-              <video
-                className="us-thirty-video"
-                poster="https://uploads-ssl.webflow.com/60ed5f372f8585616735d724/62cc35282ced23649650c7d2_us_united_poster.jpg"
-              >
-                <source
-                  src="https://uploads-ssl.webflow.com/60ed5f372f8585616735d724/62cc0486c504961065ce8115_US_United_Video_30-transcode.mp4"
-                  type="video/mp4"
-                />
-                Your browser does not support the video tag.
-              </video>
-            </div>
-            <Script
-              id="video-player-controls"
-              strategy="afterInteractive"
-              dangerouslySetInnerHTML={{ __html: videoPlayerScript }}
-            />
-          </div>
-          <h1
-            data-w-id="c4d9d833-06bc-3d1b-d858-44b946c3c2b2"
-            className="heading-13 video-heading"
-          >
-            30 for US in person
-          </h1>
-        </div>
-        <div className="stay-connected">
-          <img src="/images/stay-connected.svg" loading="lazy" alt="" className="image-11" />
-          <a href="https://www.tiktok.com/@us_united?_t=8jh1npCRGpa&_r=1" target="_blank" className="btn_social w-inline-block">
-            <img src="/images/tik-tok-logo.svg" loading="lazy" alt="" className="icn_social" />
-          </a>
-          <a href="https://www.facebook.com/USUnitedOrg" target="_blank" className="btn_social w-inline-block">
-            <img src="/images/icn_facebook.svg" loading="lazy" alt="Facebook" className="icn_social" />
-          </a>
-          <a href="https://www.instagram.com/US_United_Org/" target="_blank" className="btn_social w-inline-block">
-            <img src="/images/icn_instagram.svg" loading="lazy" alt="Instagram" className="icn_social" />
-          </a>
-          <a href="https://twitter.com/US_United_Org" target="_blank" className="btn_social w-inline-block">
-            <img src="/images/x-logo.svg" loading="lazy" alt="" className="icn_social" />
-          </a>
-        </div>
-      </section>
     </>
   );
 }

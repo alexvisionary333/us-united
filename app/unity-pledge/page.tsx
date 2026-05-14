@@ -7,9 +7,9 @@ export const metadata: Metadata = {
     "Join thousands of Americans choosing unity over division. Take the Unity Pledge.",
 };
 
-// Chris's video — preserved verbatim from the previous /unity-pledge build
-// (YouTube id OgInJOk4VJo). Webflow .w-lightbox markup so the existing
-// lightbox script (loaded via /webflow.js in layout) picks it up.
+// Chris's video — preserved verbatim. YouTube id OgInJOk4VJo via Webflow
+// .w-lightbox markup so the existing lightbox script (loaded via
+// /webflow.js in layout) picks it up.
 const chrisLightboxJson = `{
   "items": [
     {
@@ -28,18 +28,15 @@ const chrisLightboxJson = `{
 export default function UnityPledgePage() {
   return (
     <>
-      {/* HERO — solid brand purple, distressed white headline + subhead.
-          Same .section.unity-seats-unity shell as /unity-seats, with the
-          bg-image inline-overridden to a transparent value so the section's
-          solid bg color shows through. minHeight prevents 100vh+padding
-          overflow on short viewports. */}
+      {/* HERO + CHRIS'S VIDEO — single purple section. Headline + subhead
+          at the top, Chris's lightbox-style video embedded below in the
+          same section. Replaces the previous separate black video section. */}
       <section
-        className="section unity-seats-unity"
+        className="section"
         style={{
-          backgroundImage: "none",
           backgroundColor: "#6624ee",
-          height: "auto",
-          minHeight: "60vh",
+          paddingTop: "6vw",
+          paddingBottom: "6vw",
         }}
       >
         <h2 className="unity-seats-header">TAKE THE UNITY PLEDGE</h2>
@@ -53,26 +50,12 @@ export default function UnityPledgePage() {
             paddingLeft: "6%",
             paddingRight: "6%",
             marginTop: "1vw",
+            marginBottom: "3vw",
             maxWidth: 900,
           }}
         >
           Join thousands of Americans choosing unity over division.
         </p>
-      </section>
-
-      {/* CHRIS'S VIDEO — heading + the existing Webflow w-lightbox markup
-          (thumbnail /images/export.png, YouTube OgInJOk4VJo). Centered in
-          a max-width container on a dark section to set up rhythm into
-          the form section. */}
-      <section
-        className="section"
-        style={{
-          backgroundColor: "#000",
-          paddingTop: "6vw",
-          paddingBottom: "6vw",
-        }}
-      >
-        <div className="section-header">WHY UNITY MATTERS — A MESSAGE FROM CHRIS</div>
         <div
           className="container w-container"
           style={{ maxWidth: 1200, marginLeft: "auto", marginRight: "auto" }}
@@ -87,6 +70,7 @@ export default function UnityPledgePage() {
               maxWidth: 960,
               marginLeft: "auto",
               marginRight: "auto",
+              backgroundColor: "transparent",
             }}
           >
             <div className="overlay-video"></div>
@@ -95,14 +79,14 @@ export default function UnityPledgePage() {
               loading="lazy"
               sizes="100vw"
               srcSet="/images/export-p-500.png 500w, /images/export-p-800.png 800w, /images/export-p-1080.png 1080w, /images/export.png 1500w"
-              alt=""
+              alt="Why Unity Matters — a message from Chris Swanson"
               className="video-thumbnail"
             />
             <a href="#" className="video-unity w-inline-block w-lightbox">
               <img
                 src="https://uploads-ssl.webflow.com/6031208f0f36e89ea9d3a536/6032e28d143e8e31a8cc1fc5_icn_play.svg"
                 loading="lazy"
-                alt=""
+                alt="Play video"
                 className="image-2"
               />
               <script
@@ -116,10 +100,7 @@ export default function UnityPledgePage() {
       </section>
 
       {/* PLEDGE FORM — purple section. PledgeForm renders its own
-          section heading + quote + form so the order is controlled in
-          one place. Scoped .pledge-* classes inside PledgeForm fully
-          bypass Webflow's .w-input / .w-button / .input / .button rules
-          which sabotaged previous attempts. */}
+          scoped CSS to bypass Webflow form classes. */}
       <section
         className="section"
         style={{
@@ -131,7 +112,9 @@ export default function UnityPledgePage() {
         <PledgeForm />
       </section>
 
-      {/* CHANGE THE ALGORITHM — dark final block, centered commitment copy. */}
+      {/* CHANGE THE ALGORITHM — dark final block, centered commitment copy.
+          Last on-page section; SiteFooter (with social icons + Terms /
+          Privacy) follows from the global layout. */}
       <section
         className="section"
         style={{

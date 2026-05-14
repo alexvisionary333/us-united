@@ -23,7 +23,7 @@ export default function AddToCalendarPage() {
     <>
       <section id="our-mission" data-w-id="0233df04-8d4e-f935-761e-694321788fbb" className="section mission">
         <div className="container w-container">
-          <img src="/images/usunited_logo_updated.svg" loading="lazy" width="448" alt="" className="image-12" />
+          <img src="/images/usunited_logo_updated.svg" loading="lazy" width="448" alt="US United" className="image-12" />
           <h1 data-w-id="0233df04-8d4e-f935-761e-694321788fbe" className="heading-10 _30-for-us">
             Save the Date<span className="outline"></span>
           </h1>

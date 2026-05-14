@@ -244,7 +244,7 @@ export default function Home() {
             <img
               data-wf-bgvideo-fallback-img="true"
               src="https://uploads-ssl.webflow.com/60ed5f372f8585616735d724%2F66951c8c7de2e7a5053aa335_It%20Starts%20With%20US%20FINE%20CUT%20V7%202025-poster-00001.jpg"
-              alt=""
+              alt="It Starts With US documentary poster"
             />
           </noscript>
           <div aria-live="polite">
@@ -288,10 +288,10 @@ export default function Home() {
             </h1>
             <div className="logos-wrapper">
               <div className="logo-div">
-                <img src="/images/concert-logo.svg" loading="lazy" alt="" />
+                <img src="/images/concert-logo.svg" loading="lazy" alt="Voice of Unity Concert" />
               </div>
               <div className="logo-div">
-                <img src="/images/30-for-us-logo.svg" loading="lazy" alt="" />
+                <img src="/images/30-for-us-logo.svg" loading="lazy" alt="30 For US" />
               </div>
             </div>
           </div>
@@ -443,7 +443,32 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="videos-wrapper">
+      {/* On mobile the two .section.video children stack vertically
+          (.videos-wrapper { flex-direction: column } at ≤767px) but
+          the brand CSS doesn't put any gap between them or any padding
+          around the stack. Scoped media-query rule below adds a small
+          gap and ensures each video uses its native height (the YouTube
+          iframe column needs an explicit aspect-ratio when stacked since
+          its inner iframe is position:absolute). */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            @media (max-width: 767px) {
+              .videos-wrapper.home-videos {
+                gap: 16px;
+                padding-bottom: 16px;
+              }
+              .videos-wrapper.home-videos > .section.video {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 16 / 9;
+                min-height: 0;
+              }
+            }
+          `,
+        }}
+      />
+      <div className="videos-wrapper home-videos">
         {/* LEFT — US United Overview YouTube embed (replaces the prior
             us_united_poster.jpg lightbox). Wrapped in the same
             .section.video column so the two-column layout doesn't shift;
@@ -473,14 +498,14 @@ export default function Home() {
             loading="lazy"
             sizes="100vw"
             srcSet="/images/sddefault-p-500.jpg 500w, /images/sddefault.jpg 640w"
-            alt=""
+            alt="Watch the US United story"
             className="video-thumbnail"
           />
           <a href="#" className="video-unity w-inline-block w-lightbox">
             <img
               src="https://uploads-ssl.webflow.com/6031208f0f36e89ea9d3a536/6032e28d143e8e31a8cc1fc5_icn_play.svg"
               loading="lazy"
-              alt=""
+              alt="Play video"
               className="image-2"
             />
             <script
@@ -585,7 +610,7 @@ export default function Home() {
           <a
             data-w-id="fb730f8f-a05a-95e8-1095-4bdd07d16213"
             style={{ opacity: 0 }}
-            href="/us-national-unity-day"
+            href="/unity-events"
             className="unity action w-inline-block"
           >
             <div className="unity-title">
@@ -616,7 +641,7 @@ export default function Home() {
             src="/images/usunited_logo_updated.svg"
             loading="lazy"
             width="448"
-            alt=""
+            alt="US United"
             className="image-12"
           />
           <h1 className="heading-10 _30-for-us">

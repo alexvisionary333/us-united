@@ -46,8 +46,15 @@ export interface ThirtyForUsConfig {
   next_session_time_pdt: string;
 }
 
+export interface NationalUnityDayConfig {
+  iso_date: string;
+  display: string;
+  year: number;
+}
+
 export interface SiteConfig {
   "30_for_us": ThirtyForUsConfig;
+  national_unity_day: NationalUnityDayConfig;
 }
 
 export function getManagement(): Person[] {

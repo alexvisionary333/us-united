@@ -11,5 +11,16 @@
       "app/30-for-us/events/page.tsx — events page"
     ],
     "_instructions": "To update the next session date for 30 for US, edit the values above. Every place on the site that displays this date reads from this file."
+  },
+  "national_unity_day": {
+    "iso_date": "2026-12-12",
+    "display": "Saturday, December 12, 2026",
+    "year": 2026,
+    "_locations_in_codebase": [
+      "app/us-national-unity-day/page.tsx — main National Unity Day page",
+      "app/unity-events/page.tsx — Unity Events hub block",
+      "/holiday-spectacular and homepage references mentioning the date"
+    ],
+    "_instructions": "To update the next National Unity Day date, edit the values above. Every place that displays this date reads from this file."
   }
 }

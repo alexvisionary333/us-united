@@ -1,4 +1,3 @@
-import Script from "next/script";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -19,55 +18,6 @@ const noscriptBgVideoStyle = `
       object-fit: cover;
     }
   }`;
-
-const lightboxJson = `{
-  "items": [
-    {
-      "url": "https://www.youtube.com/watch?v=0ABh8cT_J_c",
-      "originalUrl": "https://www.youtube.com/watch?v=0ABh8cT_J_c",
-      "width": 940,
-      "height": 528,
-      "thumbnailUrl": "https://i.ytimg.com/vi/0ABh8cT_J_c/hqdefault.jpg",
-      "html": "<iframe class=\\"embedly-embed\\" src=\\"//cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fwww.youtube.com%2Fembed%2F0ABh8cT_J_c%3Ffeature%3Doembed&display_name=YouTube&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D0ABh8cT_J_c&image=https%3A%2F%2Fi.ytimg.com%2Fvi%2F0ABh8cT_J_c%2Fhqdefault.jpg&type=text%2Fhtml&schema=youtube\\" width=\\"940\\" height=\\"528\\" scrolling=\\"no\\" title=\\"YouTube embed\\" frameborder=\\"0\\" allow=\\"autoplay; fullscreen; encrypted-media; picture-in-picture;\\" allowfullscreen=\\"true\\"></iframe>",
-      "type": "video"
-    }
-  ],
-  "group": ""
-}`;
-
-const modalAnalyticsScript = `
-  function sendGAEvent(eventCategory, eventAction, eventLabel) {
-    if (typeof gtag === "function") {
-      gtag("event", eventAction, { event_category: eventCategory, event_label: eventLabel });
-    } else {
-      console.warn("Google Analytics (gtag.js) is not loaded. Event tracking is disabled.");
-    }
-  }
-  document.addEventListener("click", function (event) {
-    const clickedElement = event.target;
-    const analyticsData = clickedElement.dataset.analyticsEvent;
-    if (analyticsData) {
-      const [eventAction, eventCategory, eventLabel] = analyticsData.split(",").map((item) => item.trim().replace(/'/g, ""));
-      sendGAEvent(eventCategory, eventAction, eventLabel);
-      console.log("Hit download image button");
-    }
-  });
-  const body = document.querySelector("body");
-  const modalTriggers = document.querySelectorAll(".modal-trigger");
-  modalTriggers.forEach(btn => {
-    btn.addEventListener("click", () => { body.style.overflow = 'hidden'; });
-  });
-  const closeModalBtns = document.querySelectorAll(".modal-close-button");
-  closeModalBtns.forEach(btn => {
-    btn.addEventListener("click", () => { body.style.overflow = 'auto'; });
-  });
-  const modalOverlays = document.querySelectorAll(".overlay-modal");
-  modalOverlays.forEach(overlay => {
-    const modalWrapper = overlay.closest(".modal");
-    const closeBtn = modalWrapper.querySelector(".modal-close-button");
-    overlay.addEventListener("click", () => { closeBtn.click(); });
-  });
-`;
 
 export default function UnityInActionRoadTripPage() {
   return (
@@ -109,7 +59,7 @@ export default function UnityInActionRoadTripPage() {
             <img
               data-wf-bgvideo-fallback-img="true"
               src="https://uploads-ssl.webflow.com/60ed5f372f8585616735d724%2F66951c8c7de2e7a5053aa335_It%20Starts%20With%20US%20FINE%20CUT%20V7%202025-poster-00001.jpg"
-              alt=""
+              alt="It Starts With US documentary poster"
             />
           </noscript>
           <div aria-live="polite">
@@ -144,8 +94,8 @@ export default function UnityInActionRoadTripPage() {
           <div className="grid-block">
             <h1 className="heading-14">UNITY <span className="text-outline outline-white">starts</span> with us.</h1>
             <div className="logos-wrapper">
-              <div className="logo-div"><img src="/images/concert-logo.svg" loading="lazy" alt="" /></div>
-              <div className="logo-div"><img src="/images/30-for-us-logo.svg" loading="lazy" alt="" /></div>
+              <div className="logo-div"><img src="/images/concert-logo.svg" loading="lazy" alt="Voice of Unity Concert" /></div>
+              <div className="logo-div"><img src="/images/30-for-us-logo.svg" loading="lazy" alt="30 For US" /></div>
             </div>
           </div>
         </div>
@@ -212,9 +162,9 @@ export default function UnityInActionRoadTripPage() {
           />
           <div className="road-trip-videos">
             {[
-              { title: "Full Road Trip Recap", id: "96frM5pSAqs" },
               { title: "First Block — South", id: "CWOCPfJ_Piw" },
               { title: "Second Block — Northeast", id: "JFEPH-BlB90" },
+              { title: "Full Road Trip Recap", id: "96frM5pSAqs" },
             ].map((v) => (
               <div key={v.id}>
                 <h3
@@ -222,10 +172,15 @@ export default function UnityInActionRoadTripPage() {
                   style={{
                     textAlign: "center",
                     fontSize: "clamp(16px, 1.6vw, 22px)",
+                    lineHeight: 1.15,
                     marginTop: 0,
                     marginBottom: 12,
                     paddingLeft: 0,
                     paddingRight: 0,
+                    minHeight: "calc(2 * 1.15em)",
+                    display: "flex",
+                    alignItems: "flex-end",
+                    justifyContent: "center",
                   }}
                 >
                   {v.title}
@@ -255,6 +210,19 @@ export default function UnityInActionRoadTripPage() {
               </div>
             ))}
           </div>
+
+          <p
+            className="paragraph-5"
+            style={{
+              marginLeft: 0,
+              marginRight: 0,
+              marginTop: "3vw",
+              marginBottom: 0,
+            }}
+          >
+            A full-length documentary capturing the Unity in Action Road Trip
+            is in production and will be released in 2026.
+          </p>
         </div>
       </section>
 
@@ -328,13 +296,13 @@ export default function UnityInActionRoadTripPage() {
           </div>
           <div className="w-layout-hflex flex-block-3">
             <a href="https://www.tiktok.com/@us_united?_t=8jh1npCRGpa&_r=1" target="_blank" className="follow w-inline-block">
-              <img src="/images/tik-tok-logo.svg" loading="lazy" alt="" className="follow_social" />
+              <img src="/images/tik-tok-logo.svg" loading="lazy" alt="TikTok" className="follow_social" />
             </a>
             <a href="https://www.tiktok.com/@us_united?_t=8jh1npCRGpa&_r=1" target="_blank" className="link-6">TikTok</a>
           </div>
           <div className="w-layout-hflex flex-block-2">
             <a href="https://www.tiktok.com/@us_united?_t=8jh1npCRGpa&_r=1" target="_blank" className="follow w-inline-block">
-              <img src="/images/youtube-svgrepo-com-1.svg" loading="lazy" alt="" className="follow_social" />
+              <img src="/images/youtube-svgrepo-com-1.svg" loading="lazy" alt="YouTube" className="follow_social" />
             </a>
             <a href="https://www.youtube.com/@usunitedorg" target="_blank" className="link-6">YouTube</a>
           </div>
@@ -345,164 +313,65 @@ export default function UnityInActionRoadTripPage() {
         </p>
       </section>
 
-      <section className="section who-we-are-_-new">
-        <div className="unity-seats-header pledge in-action">Unity in Action</div>
-        <div className="news-collection margins">
-          <div className="news-list">
-            <div className="news-item">
-              <div className="thumb_feature-image">
-                <div className="gradient"></div>
-                <img
-                  sizes="60px"
-                  loading="lazy"
-                  width="60"
-                  src="/images/3-image.png"
-                  alt=""
-                  srcSet="/images/3-image-p-500.png 500w, /images/3-image-p-800.png 800w, /images/3-image.png 968w"
-                  className="img_feature"
-                />
-              </div>
-              <div className="post-info">
-                <a href="#" data-w-id="da17458e-3b84-bb73-3519-21c98e650dd9" className="button modal-trigger w-button">Share to social</a>
-              </div>
-            </div>
-            <div className="news-item">
-              <div className="thumb_feature-image">
-                <div className="gradient"></div>
-                <img
-                  sizes="60px"
-                  loading="lazy"
-                  width="60"
-                  src="/images/us_30_image.jpg"
-                  alt=""
-                  srcSet="/images/us_30_image-p-500.jpeg 500w, /images/us_30_image-p-800.jpeg 800w, /images/us_30_image-p-1080.jpeg 1080w, /images/us_30_image-p-1600.jpeg 1600w, /images/us_30_image-p-2000.jpeg 2000w, /images/us_30_image-p-2600.jpeg 2600w, /images/us_30_image.jpg 2880w"
-                  className="img_feature"
-                />
-              </div>
-              <div className="post-info">
-                <a href="/30-for-us" className="button w-button">join 30 for us</a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="w-layout-blockcontainer modal w-container">
-          <div className="w-layout-blockcontainer overlay-modal w-container"></div>
-          <div
+      {/* TAKE THE PLEDGE — replaces the prior Share to Social / image
+          download modal. Brand purple, centered CTA → /unity-pledge. */}
+      <section
+        className="section"
+        style={{
+          backgroundColor: "#6624ee",
+          paddingTop: "6vw",
+          paddingBottom: "6vw",
+          textAlign: "center",
+        }}
+      >
+        <div
+          className="container w-container"
+          style={{ maxWidth: 900, marginLeft: "auto", marginRight: "auto" }}
+        >
+          <h2
+            className="unity-seats-header"
             style={{
-              opacity: 0,
-              WebkitTransform: "translate3d(0, -50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)",
-              MozTransform: "translate3d(0, -50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)",
-              msTransform: "translate3d(0, -50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)",
-              transform: "translate3d(0, -50%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)",
+              textAlign: "center",
+              paddingLeft: 0,
+              paddingRight: 0,
+              marginBottom: 16,
             }}
-            className="w-layout-blockcontainer modal-wrapper w-container"
           >
-            <div className="w-layout-hflex modal-header">
-              <a data-w-id="da17458e-3b84-bb73-3519-21c98e650de6" href="#" className="modal-close-button w-inline-block">
-                <img
-                  src="/images/close-icon.png"
-                  loading="lazy"
-                  sizes="(max-width: 512px) 100vw, 512px"
-                  srcSet="/images/close-icon-p-500.png 500w, /images/close-icon.png 512w"
-                  alt=""
-                  className="close-icon"
-                />
-              </a>
-            </div>
-            <h1 className="modal-heading"><strong>Share Your Pledge! 🗣️</strong></h1>
-            <p className="modal-paragraph modal-description">
-              <strong className="bold-text">Become a Unifier and share your pledge on social media. Follow these easy steps:</strong>
-            </p>
-            <div className="w-layout-blockcontainer modal-description w-container">
-              <p className="modal-paragraph">
-                1.Download Pledge PNG onto your desktop or save to your phone’s Photos.<br />‍<br />
-                2. Post to Instagram, Facebook and/or Tiktok and tag <strong>@us_united_org</strong>.<br />‍<br />
-                3. BONUS: Continue to be a Unifier by sharing unity stories and moments on your socials and tag <strong>@us_united_org</strong>
-              </p>
-            </div>
-            <h2 className="modal-subheading">Pick Your Pledge Image</h2>
-            <div className="w-layout-grid modal-grid">
-              <div className="w-layout-blockcontainer modal-grid-element w-container">
-                <img
-                  src="/images/2-image.png"
-                  loading="lazy"
-                  sizes="(max-width: 479px) 48vw, (max-width: 767px) 49vw, (max-width: 991px) 356px, 462px"
-                  srcSet="/images/2-image-p-500.png 500w, /images/2-image-p-800.png 800w, /images/2-image.png 951w"
-                  alt=""
-                  className="modal-social-thumbnail"
-                />
-                <a
-                  data-analytics-event="Hit Download to Post Button"
-                  href="https://drive.google.com/uc?export=download&id=1OorBQz6Ddbc2AKSWUqD23KkXg0XO6Q3B"
-                  target="_blank"
-                  className="button modal-cta"
-                >
-                  Download
-                </a>
-              </div>
-              <div className="w-layout-blockcontainer modal-grid-element w-container">
-                <img
-                  src="/images/3-image.png"
-                  loading="lazy"
-                  sizes="(max-width: 479px) 48vw, (max-width: 767px) 49vw, (max-width: 991px) 356px, 462px"
-                  srcSet="/images/3-image-p-500.png 500w, /images/3-image-p-800.png 800w, /images/3-image.png 968w"
-                  alt=""
-                  className="modal-social-thumbnail"
-                />
-                <a
-                  data-analytics-event="Hit Download to Post Button"
-                  href="https://drive.google.com/uc?export=download&id=1PzKwcfwaG8YxPjeUH50H06WL5M-9vvW_"
-                  target="_blank"
-                  className="button modal-cta"
-                >
-                  Download
-                </a>
-              </div>
-              <div className="w-layout-blockcontainer modal-grid-element w-container">
-                <img
-                  src="/images/5-image.png"
-                  loading="lazy"
-                  sizes="(max-width: 479px) 48vw, (max-width: 767px) 49vw, (max-width: 991px) 356px, 462px"
-                  srcSet="/images/5-image-p-500.png 500w, /images/5-image-p-800.png 800w, /images/5-image.png 963w"
-                  alt=""
-                  className="modal-social-thumbnail"
-                />
-                <a
-                  data-analytics-event="Hit Download to Post Button"
-                  href="https://drive.google.com/uc?export=download&id=1nI7XFzN-pxfksXGgomDfiLhMTsr_Lr3y"
-                  target="_blank"
-                  className="button modal-cta"
-                >
-                  Download
-                </a>
-              </div>
-              <div className="w-layout-blockcontainer modal-grid-element w-container">
-                <img
-                  src="/images/6-image.png"
-                  loading="lazy"
-                  sizes="(max-width: 479px) 48vw, (max-width: 767px) 49vw, (max-width: 991px) 356px, 462px"
-                  srcSet="/images/6-image-p-500.png 500w, /images/6-image-p-800.png 800w, /images/6-image.png 952w"
-                  alt=""
-                  className="modal-social-thumbnail"
-                />
-                <a
-                  data-analytics-event="Hit Download to Post Button"
-                  href="https://drive.google.com/uc?export=download&id=1mq8_9LYfdYpt1L14HaQtZynpKAlW3hCU"
-                  target="_blank"
-                  className="button modal-cta"
-                >
-                  Download
-                </a>
-              </div>
-            </div>
-            <div className="code-embed w-embed w-script">
-              <Script
-                id="modal-analytics"
-                strategy="afterInteractive"
-                dangerouslySetInnerHTML={{ __html: modalAnalyticsScript }}
-              />
-            </div>
-          </div>
+            TAKE THE PLEDGE
+          </h2>
+          <p
+            style={{
+              color: "#fff",
+              fontFamily: '"Futurastd book", sans-serif',
+              fontSize: 18,
+              lineHeight: 1.5,
+              marginTop: 0,
+              marginBottom: 32,
+              paddingLeft: "6%",
+              paddingRight: "6%",
+            }}
+          >
+            Join thousands of Americans choosing unity over division. Take the
+            Unity Pledge and help Change the Algorithm.
+          </p>
+          <a
+            href="/unity-pledge"
+            style={{
+              display: "inline-block",
+              padding: "16px 36px",
+              border: "2px solid #fff",
+              color: "#6624ee",
+              backgroundColor: "#fff",
+              fontFamily: '"Futurastd Condensed", sans-serif',
+              fontWeight: 700,
+              fontSize: 16,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              textDecoration: "none",
+            }}
+          >
+            Take the Pledge →
+          </a>
         </div>
       </section>
 

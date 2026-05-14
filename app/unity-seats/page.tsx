@@ -102,13 +102,23 @@ export default function UnitySeatsPage() {
             marginRight: "auto",
           }}
         >
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-              gap: "2vw",
+          <style
+            dangerouslySetInnerHTML={{
+              __html: `
+                .unity-seats-videos {
+                  display: grid;
+                  grid-template-columns: repeat(2, 1fr);
+                  gap: 24px;
+                }
+                @media (max-width: 768px) {
+                  .unity-seats-videos {
+                    grid-template-columns: 1fr;
+                  }
+                }
+              `,
             }}
-          >
+          />
+          <div className="unity-seats-videos">
             {[
               {
                 title: "Denver Nuggets",
@@ -124,6 +134,12 @@ export default function UnitySeatsPage() {
               {
                 title: "Detroit Pistons",
                 src: "https://www.youtube.com/embed/2RA5TWc0CIA",
+                allow:
+                  "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+              },
+              {
+                title: "Angels",
+                src: "https://www.youtube.com/embed/j7bg_lshEpI",
                 allow:
                   "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
               },

@@ -109,7 +109,7 @@ export default function HolidaySpectacularPage() {
             <img
               data-wf-bgvideo-fallback-img="true"
               src="https://uploads-ssl.webflow.com/60ed5f372f8585616735d724%2F66951c8c7de2e7a5053aa335_It%20Starts%20With%20US%20FINE%20CUT%20V7%202025-poster-00001.jpg"
-              alt=""
+              alt="It Starts With US documentary poster"
             />
           </noscript>
           <div aria-live="polite">
@@ -144,8 +144,8 @@ export default function HolidaySpectacularPage() {
           <div className="grid-block">
             <h1 className="heading-14">UNITY <span className="text-outline outline-white">starts</span> with us.</h1>
             <div className="logos-wrapper">
-              <div className="logo-div"><img src="/images/concert-logo.svg" loading="lazy" alt="" /></div>
-              <div className="logo-div"><img src="/images/30-for-us-logo.svg" loading="lazy" alt="" /></div>
+              <div className="logo-div"><img src="/images/concert-logo.svg" loading="lazy" alt="Voice of Unity Concert" /></div>
+              <div className="logo-div"><img src="/images/30-for-us-logo.svg" loading="lazy" alt="30 For US" /></div>
             </div>
           </div>
         </div>
@@ -173,14 +173,14 @@ export default function HolidaySpectacularPage() {
             loading="lazy"
             sizes="100vw"
             srcSet="/images/IMG_0307-min-p-500.jpeg 500w, /images/IMG_0307-min-p-800.jpeg 800w, /images/IMG_0307-min-p-1080.jpeg 1080w, /images/IMG_0307-min-p-1600.jpeg 1600w, /images/IMG_0307-min-p-2000.jpeg 2000w, /images/IMG_0307-min-p-2600.jpeg 2600w, /images/IMG_0307-min.jpeg 4272w"
-            alt=""
+            alt="Holiday Spectacular community giving event"
             className="video-thumbnail"
           />
           <a href="#" className="video-unity w-inline-block w-lightbox">
             <img
               src="https://uploads-ssl.webflow.com/6031208f0f36e89ea9d3a536/6032e28d143e8e31a8cc1fc5_icn_play.svg"
               loading="lazy"
-              alt=""
+              alt="Play video"
               className="image-2"
             />
             <script
@@ -306,7 +306,7 @@ export default function HolidaySpectacularPage() {
                   loading="lazy"
                   sizes="100vw"
                   srcSet="/images/IMG_4608-p-500.jpeg 500w, /images/IMG_4608-p-800.jpeg 800w, /images/IMG_4608-p-1080.jpeg 1080w, /images/IMG_4608.jpeg 1300w"
-                  alt=""
+                  alt="Unity Pledge in action"
                 />
               </div>
               <div className="post-info">
@@ -334,7 +334,7 @@ export default function HolidaySpectacularPage() {
                   loading="lazy"
                   sizes="100vw"
                   srcSet="/images/close-icon-p-500.png 500w, /images/close-icon.png 512w"
-                  alt=""
+                  alt="Close"
                   className="close-icon"
                 />
               </a>
@@ -358,7 +358,7 @@ export default function HolidaySpectacularPage() {
                   loading="lazy"
                   sizes="100vw"
                   srcSet="/images/2-image-p-500.png 500w, /images/2-image-p-800.png 800w, /images/2-image.png 951w"
-                  alt=""
+                  alt="Unity Pledge social graphic"
                   className="modal-social-thumbnail"
                 />
                 <a
@@ -376,7 +376,7 @@ export default function HolidaySpectacularPage() {
                   loading="lazy"
                   sizes="100vw"
                   srcSet="/images/3-image-p-500.png 500w, /images/3-image-p-800.png 800w, /images/3-image.png 968w"
-                  alt=""
+                  alt="Unity Pledge social graphic"
                   className="modal-social-thumbnail"
                 />
                 <a
@@ -394,7 +394,7 @@ export default function HolidaySpectacularPage() {
                   loading="lazy"
                   sizes="100vw"
                   srcSet="/images/5-image-p-500.png 500w, /images/5-image-p-800.png 800w, /images/5-image.png 963w"
-                  alt=""
+                  alt="Unity Pledge social graphic"
                   className="modal-social-thumbnail"
                 />
                 <a
@@ -412,7 +412,7 @@ export default function HolidaySpectacularPage() {
                   loading="lazy"
                   sizes="100vw"
                   srcSet="/images/6-image-p-500.png 500w, /images/6-image-p-800.png 800w, /images/6-image.png 952w"
-                  alt=""
+                  alt="Unity Pledge social graphic"
                   className="modal-social-thumbnail"
                 />
                 <a

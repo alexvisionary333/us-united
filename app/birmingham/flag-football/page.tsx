@@ -48,7 +48,7 @@ export default function BirminghamFlagFootballPage() {
             loading="lazy"
             sizes="100vw"
             srcSet="/images/Artboard-1-copy-p-500.jpg 500w, /images/Artboard-1-copy-p-800.jpg 800w, /images/Artboard-1-copy.jpg 1080w"
-            alt=""
+            alt="Birmingham youth flag football event"
             className="image-13"
           />
           <div className="div-block-10">

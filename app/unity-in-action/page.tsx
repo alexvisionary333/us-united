@@ -31,7 +31,7 @@ export default function UnityInActionPage() {
       </section>
       <section id="30-for-us" className="section mission">
         <div className="container w-container">
-          <img src="/images/usunited_logo_updated.svg" loading="lazy" width="448" alt="" className="image-12" />
+          <img src="/images/usunited_logo_updated.svg" loading="lazy" width="448" alt="US United" className="image-12" />
           <h1 className="heading-10 _30-for-us">
             Take just 30 minutes.<br />
             Once a month.<br />
@@ -72,14 +72,14 @@ export default function UnityInActionPage() {
           loading="lazy"
           sizes="100vw"
           srcSet="/images/holiday-spectacular-thumbnail-p-500.webp 500w, /images/holiday-spectacular-thumbnail-p-800.webp 800w, /images/holiday-spectacular-thumbnail-p-1080.webp 1080w, /images/holiday-spectacular-thumbnail.webp 1280w"
-          alt=""
+          alt="Holiday Spectacular video"
           className="video-thumbnail"
         />
         <a href="#" className="video-unity w-inline-block w-lightbox">
           <img
             src="https://uploads-ssl.webflow.com/6031208f0f36e89ea9d3a536/6032e28d143e8e31a8cc1fc5_icn_play.svg"
             loading="lazy"
-            alt=""
+            alt="Play video"
             className="image-2"
           />
           <script
@@ -101,7 +101,7 @@ export default function UnityInActionPage() {
               loading="lazy"
               sizes="100vw"
               srcSet="/images/youth-img-copy-p-500.webp 500w, /images/youth-img-copy-p-800.webp 800w, /images/youth-img-copy.webp 1000w"
-              alt=""
+              alt="Youth Police Sports Tournament"
             />
           </div>
           <div className="text-youth-wrapper">
@@ -125,7 +125,7 @@ export default function UnityInActionPage() {
                 loading="lazy"
                 sizes="100vw"
                 srcSet="/images/COACHES-1-p-500.webp 500w, /images/COACHES-1.webp 642w"
-                alt=""
+                alt="Jefferson County Sheriffs Office coaches"
               />
               <div className="text-block-17">Jefferson COunty Sheriffs Office</div>
             </div>
@@ -136,7 +136,7 @@ export default function UnityInActionPage() {
                 loading="lazy"
                 sizes="100vw"
                 srcSet="/images/COACHES-2-p-500.webp 500w, /images/COACHES-2.webp 644w"
-                alt=""
+                alt="Birmingham Police Department coaches"
               />
               <div className="text-block-17">Birmingham p0lice department</div>
             </div>

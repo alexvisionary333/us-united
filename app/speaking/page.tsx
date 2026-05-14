@@ -289,12 +289,12 @@ export default function SpeakingPage() {
       >
         <div className="section-header">WATCH ADAM SPEAK</div>
         <VideoSlot
-          title="2025 Podcast Round Up"
-          youtubeId="zFNjN022Qs8"
-        />
-        <VideoSlot
           title="Featured Interview"
           youtubeId="tpdJ8HiiVxQ"
+        />
+        <VideoSlot
+          title="2025 Podcast Round Up"
+          youtubeId="zFNjN022Qs8"
         />
       </section>
 

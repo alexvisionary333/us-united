@@ -8,13 +8,13 @@ export default function VoiceOfUnityPage() {
   return (
     <>
       <section id="start" className="section presents">
-        <img src="/images/logo_us-united_white_cropped.svg" loading="eager" alt="" className="logo_small" />
+        <img src="/images/logo_us-united_white_cropped.svg" loading="eager" alt="US United" className="logo_small" />
         <div className="text-block-6">PRESENTS</div>
       </section>
       <div id="black-and-blue" className="section bg_image back-and-blue_podcast"></div>
       <div id="free-hugs" className="section free-hugs">
         <a href="https://freehugsproject.com/" target="_blank" className="w-inline-block">
-          <img src="/images/logo_free-hugs.png" loading="lazy" alt="" className="logo_free-hugs" />
+          <img src="/images/logo_free-hugs.png" loading="lazy" alt="Free Hugs Project" className="logo_free-hugs" />
         </a>
         <div
           data-poster-url="https://uploads-ssl.webflow.com/60ed5f372f8585616735d724/6110d8b2216e95a193d251d6_bg_Free-Hugs-Project -poster-00001.jpg"

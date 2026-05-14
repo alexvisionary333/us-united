@@ -8,66 +8,120 @@ export const metadata: Metadata = {
     "The Sheriff Unity Network (SUN) is a coalition of sheriffs across America committed to building unity in their communities.",
 };
 
+// Two-column rows used in Hero (headline | logo) and About (copy | photo).
+// 1fr 1fr on desktop, stacked single-column at <=768px.
+const SCOPED_CSS = `
+  .sun-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+  @media (max-width: 768px) {
+    .sun-row {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+`;
+
 export default function SheriffUnityNetworkPage() {
   const members = getSUNMembers();
 
   return (
     <>
-      {/* HERO — image bg, dark overlay, distressed white headline.
-          .section.unity-seats-unity pattern with height auto + minHeight
-          to grow with its own padding/content (same fix used on Road Trip
-          and Unity Seats so the hero contains itself and doesn't bleed
-          into the next section). */}
-      <section
-        className="section unity-seats-unity"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1605806616949-59450e59f9cf?w=2000')",
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-          height: "auto",
-          minHeight: "70vh",
-        }}
-      >
-        <div className="overlay_2"></div>
-        <h2 className="unity-seats-header">SHERIFF UNITY NETWORK</h2>
-        <p
-          className="cap-paragraph"
-          style={{
-            position: "relative",
-            zIndex: 2,
-            color: "#fff",
-            textAlign: "left",
-            paddingLeft: "6%",
-            paddingRight: "6%",
-            marginTop: "1vw",
-            maxWidth: 900,
-          }}
-        >
-          SUN — Sheriffs leading their communities in unity.
-        </p>
-      </section>
+      <style dangerouslySetInnerHTML={{ __html: SCOPED_CSS }} />
 
-      {/* ABOUT SUN — full-width body copy, no inline logo block. Extra
-          paddingTop separates from the hero so the body never visually
-          overlaps the headline above. */}
+      {/* HERO — purple bg. Headline + subhead on the left, SUN logo on
+          the right. Two-column on desktop, stacked on mobile. */}
       <section
         className="section"
         style={{
           backgroundColor: "#6624ee",
-          paddingTop: "8vw",
+          paddingTop: "6vw",
           paddingBottom: "6vw",
         }}
       >
-        <div
-          className="container w-container"
-          style={{ maxWidth: 900, marginLeft: "auto", marginRight: "auto" }}
-        >
+        <div className="sun-row">
+          <div>
+            <h2
+              className="unity-seats-header"
+              style={{ paddingLeft: 0, paddingRight: 0, marginTop: 0 }}
+            >
+              SHERIFF UNITY NETWORK
+            </h2>
+            <p
+              className="cap-paragraph"
+              style={{
+                color: "#fff",
+                textAlign: "left",
+                paddingLeft: 0,
+                paddingRight: 0,
+                marginTop: "1vw",
+                marginBottom: 0,
+                maxWidth: 540,
+              }}
+            >
+              SUN — Sheriffs leading their communities in unity.
+            </p>
+          </div>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <div
+              style={{
+                background: "#fff",
+                padding: 32,
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                borderRadius: 0,
+              }}
+            >
+              <img
+                src={encodeURI("/images/uploads/sun/Sun-logo-new.png")}
+                alt="Sheriff Unity Network logo"
+                loading="lazy"
+                width={241}
+                height={240}
+                style={{
+                  maxWidth: 280,
+                  width: "100%",
+                  height: "auto",
+                  display: "block",
+                  imageRendering: "-webkit-optimize-contrast",
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT — black bg. About copy on the left, sheriffs group photo on
+          the right. Two-column on desktop, stacked on mobile. */}
+      <section
+        className="section"
+        style={{
+          backgroundColor: "#000",
+          paddingTop: "6vw",
+          paddingBottom: "6vw",
+        }}
+      >
+        <div className="sun-row">
           <p
             style={{
               color: "#fff",
               fontFamily: '"Futurastd book", sans-serif',
-              fontSize: "clamp(18px, 1.5vw, 24px)",
+              fontSize: "clamp(16px, 1.3vw, 20px)",
               lineHeight: 1.55,
               margin: 0,
             }}
@@ -82,118 +136,25 @@ export default function SheriffUnityNetworkPage() {
             Holiday Giving Spectacular; Unity Seats at pro, college and high
             school sports and joint social and media communications.
           </p>
-        </div>
-      </section>
-
-      {/* LOGO + HERO IMAGE — dedicated section with the two placeholders
-          side-by-side on desktop, single column on mobile.
-          TODO: replace both with real assets when Adam provides them. */}
-      <section
-        className="section"
-        style={{
-          backgroundColor: "#000",
-          paddingTop: "6vw",
-          paddingBottom: "6vw",
-        }}
-      >
-        {/* Two-up at >768px, stacked single-column on mobile. Both
-            placeholders share aspect-ratio 1/1 so they render at equal
-            heights in the side-by-side layout. */}
-        <style
-          dangerouslySetInnerHTML={{
-            __html: `
-              .sun-placeholders {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 24px;
-                max-width: 900px;
-                margin-left: auto;
-                margin-right: auto;
-              }
-              @media (max-width: 768px) {
-                .sun-placeholders {
-                  grid-template-columns: 1fr;
-                }
-              }
-            `,
-          }}
-        />
-        <div className="sun-placeholders">
-            {/* Logo — PNG with transparency; keep the dark #1a1a1a backing
-                so a white/light-colored mark stays visible. object-fit:
-                contain preserves the logo's native proportions. */}
-            <div
+          <div style={{ overflow: "hidden" }}>
+            <img
+              src={encodeURI("/images/uploads/sun/sun page image new.jpeg")}
+              alt="Sheriff Unity Network in the community"
+              loading="lazy"
+              width={5712}
+              height={4284}
               style={{
-                aspectRatio: "1 / 1",
-                backgroundColor: "#1a1a1a",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: 24,
+                width: "100%",
+                height: "auto",
+                display: "block",
+                imageRendering: "-webkit-optimize-contrast",
               }}
-            >
-              <img
-                src="/images/uploads/sun/SUN Logo.png"
-                alt="Sheriff Unity Network"
-                loading="lazy"
-                style={{
-                  maxWidth: "100%",
-                  maxHeight: "100%",
-                  objectFit: "contain",
-                  display: "block",
-                }}
-              />
-            </div>
-            {/* Hero photo — fills the square, cover crop. */}
-            <div
-              style={{
-                aspectRatio: "1 / 1",
-                overflow: "hidden",
-              }}
-            >
-              <img
-                src="/images/uploads/sun/SUN page image.jpeg"
-                alt="Sheriff Unity Network in the community"
-                loading="lazy"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  display: "block",
-                }}
-              />
-            </div>
+            />
+          </div>
         </div>
       </section>
 
-      {/* SUN MEMBERS — purple section, interactive list, white-on-purple
-          typography. */}
-      <section
-        id="sun-members"
-        className="section"
-        style={{
-          backgroundColor: "#6624ee",
-          paddingTop: "6vw",
-          paddingBottom: "6vw",
-        }}
-      >
-        <div className="section-header">SUN MEMBERS</div>
-        <div className="container w-container">
-          <p
-            className="cap-paragraph"
-            style={{
-              color: "#fff",
-              textAlign: "center",
-              marginBottom: "3vw",
-            }}
-          >
-            Sheriffs from across the country have joined SUN.
-          </p>
-          <MembersList members={members} />
-        </div>
-      </section>
-
-      {/* JOIN SUN — dark section, centered. */}
+      {/* HOW TO JOIN — dark section, centered. */}
       <section
         className="section"
         style={{
@@ -219,6 +180,32 @@ export default function SheriffUnityNetworkPage() {
               info@us-united.org
             </a>
           </p>
+        </div>
+      </section>
+
+      {/* SUN MEMBERS — purple section, interactive list. */}
+      <section
+        id="sun-members"
+        className="section"
+        style={{
+          backgroundColor: "#6624ee",
+          paddingTop: "6vw",
+          paddingBottom: "6vw",
+        }}
+      >
+        <div className="section-header">SUN MEMBERS</div>
+        <div className="container w-container">
+          <p
+            className="cap-paragraph"
+            style={{
+              color: "#fff",
+              textAlign: "center",
+              marginBottom: "3vw",
+            }}
+          >
+            Sheriffs from across the country have joined SUN.
+          </p>
+          <MembersList members={members} />
         </div>
       </section>
     </>

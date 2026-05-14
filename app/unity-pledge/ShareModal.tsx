@@ -54,6 +54,8 @@ export default function ShareModal({ onClose }: { onClose: () => void }) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const [hint, setHint] = useState<string | null>(null);
   const hintTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Focus the close button on mount, lock body scroll, listen for Escape.
   useEffect(() => {
@@ -90,6 +92,7 @@ export default function ShareModal({ onClose }: { onClose: () => void }) {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
       if (hintTimerRef.current) clearTimeout(hintTimerRef.current);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
     };
   }, [onClose]);
 
@@ -97,6 +100,17 @@ export default function ShareModal({ onClose }: { onClose: () => void }) {
     if (hintTimerRef.current) clearTimeout(hintTimerRef.current);
     setHint(text);
     hintTimerRef.current = setTimeout(() => setHint(null), 3000);
+  };
+
+  const onCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(SHARE_MESSAGE);
+      setCopied(true);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      showHint("Could not copy — please copy the text manually");
+    }
   };
 
   const onTwitter = () => {
@@ -244,6 +258,35 @@ export default function ShareModal({ onClose }: { onClose: () => void }) {
         >
           {SHARE_MESSAGE}
         </div>
+
+        <button
+          type="button"
+          onClick={onCopy}
+          aria-live="polite"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 10,
+            width: "100%",
+            padding: "14px 16px",
+            marginBottom: 16,
+            background: copied ? "#fff" : "transparent",
+            border: "2px solid #fff",
+            color: copied ? "#6624ee" : "#fff",
+            fontFamily: '"Futurastd Condensed", sans-serif',
+            fontWeight: 700,
+            fontSize: 15,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            cursor: "pointer",
+            appearance: "none",
+            WebkitAppearance: "none",
+            transition: "background-color .15s, color .15s",
+          }}
+        >
+          {copied ? "Copied! ✓" : "Copy Pledge Text"}
+        </button>
 
         <div
           style={{

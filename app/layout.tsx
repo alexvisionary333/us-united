@@ -4,6 +4,7 @@ import "./globals.css";
 import StayConnected from "../components/StayConnected";
 import FixedButtons from "../components/FixedButtons";
 import Navigation from "../components/Navigation";
+import MobileNav from "../components/MobileNav";
 import SiteFooter from "../components/SiteFooter";
 import PageScripts from "../components/PageScripts";
 import { ix2FallbackStyle } from "../lib/webflow-ix2-style";
@@ -55,6 +56,7 @@ export default function RootLayout({
         <StayConnected />
         <FixedButtons />
         <Navigation />
+        <MobileNav />
 
         {children}
 
