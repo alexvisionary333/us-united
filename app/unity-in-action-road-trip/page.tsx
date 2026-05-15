@@ -295,13 +295,13 @@ export default function UnityInActionRoadTripPage() {
             <a href="http://facebook.com/USUnitedOrg/" target="_blank" className="link-6">Facebook</a>
           </div>
           <div className="w-layout-hflex flex-block-3">
-            <a href="https://www.tiktok.com/@us_united?_t=8jh1npCRGpa&_r=1" target="_blank" className="follow w-inline-block">
+            <a href="https://www.tiktok.com/@us.united" target="_blank" className="follow w-inline-block">
               <img src="/images/tik-tok-logo.svg" loading="lazy" alt="TikTok" className="follow_social" />
             </a>
-            <a href="https://www.tiktok.com/@us_united?_t=8jh1npCRGpa&_r=1" target="_blank" className="link-6">TikTok</a>
+            <a href="https://www.tiktok.com/@us.united" target="_blank" className="link-6">TikTok</a>
           </div>
           <div className="w-layout-hflex flex-block-2">
-            <a href="https://www.tiktok.com/@us_united?_t=8jh1npCRGpa&_r=1" target="_blank" className="follow w-inline-block">
+            <a href="https://www.tiktok.com/@us.united" target="_blank" className="follow w-inline-block">
               <img src="/images/youtube-svgrepo-com-1.svg" loading="lazy" alt="YouTube" className="follow_social" />
             </a>
             <a href="https://www.youtube.com/@usunitedorg" target="_blank" className="link-6">YouTube</a>

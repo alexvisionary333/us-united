@@ -77,31 +77,18 @@ export default function SheriffUnityNetworkPage() {
               justifyContent: "center",
             }}
           >
-            <div
+            <img
+              src={encodeURI("/images/uploads/sun/Sun logo whie.png")}
+              alt="Sheriff Unity Network logo"
+              loading="lazy"
               style={{
-                background: "#fff",
-                padding: 32,
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: 0,
+                width: "100%",
+                maxWidth: 360,
+                height: "auto",
+                display: "block",
+                imageRendering: "-webkit-optimize-contrast",
               }}
-            >
-              <img
-                src={encodeURI("/images/uploads/sun/Sun-logo-new.png")}
-                alt="Sheriff Unity Network logo"
-                loading="lazy"
-                width={241}
-                height={240}
-                style={{
-                  maxWidth: 280,
-                  width: "100%",
-                  height: "auto",
-                  display: "block",
-                  imageRendering: "-webkit-optimize-contrast",
-                }}
-              />
-            </div>
+            />
           </div>
         </div>
       </section>

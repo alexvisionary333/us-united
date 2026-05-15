@@ -27,7 +27,7 @@ const SCOPED_CSS = `
     width: calc(33.333% - 16px);
     max-height: none;
     min-height: 360px;
-    padding: 40px 32px;
+    padding: clamp(20px, 3vw, 40px) clamp(16px, 2.5vw, 32px);
     margin-left: 0;
     margin-right: 0;
     overflow: hidden;
@@ -37,7 +37,7 @@ const SCOPED_CSS = `
   }
   .unity-events-tiles .unity-title {
     width: 100%;
-    font-size: clamp(28px, 3vw, 44px);
+    font-size: clamp(22px, 2.4vw, 44px);
     line-height: 1.1;
     margin: 0;
   }
@@ -45,11 +45,11 @@ const SCOPED_CSS = `
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
-    margin: 20px 0 0;
+    margin: clamp(12px, 1.5vw, 20px) 0 0;
     font-family: "Futurastd book", sans-serif;
     font-weight: 400;
     font-style: normal;
-    font-size: 16px;
+    font-size: clamp(16px, 1.5vw, 22px);
     line-height: 1.5;
     text-align: center;
     text-decoration: none;
@@ -57,7 +57,7 @@ const SCOPED_CSS = `
   }
   .unity-events-tiles .ue-cta-row {
     width: 100%;
-    margin-top: 24px;
+    margin-top: clamp(16px, 1.8vw, 24px);
     display: flex;
     justify-content: center;
   }
@@ -67,7 +67,7 @@ const SCOPED_CSS = `
     border-bottom: 2px solid currentColor;
     font-family: "Futurastd Condensed", sans-serif;
     font-weight: 700;
-    font-size: 14px;
+    font-size: clamp(12px, 1vw, 14px);
     letter-spacing: 0.04em;
     text-transform: uppercase;
     white-space: nowrap;

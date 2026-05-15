@@ -15,7 +15,7 @@ export default function SocialChannelsPage() {
         <div className="w-layout-grid grid-2">
           <a
             id="w-node-_8fb32021-6e7b-56ed-e17c-0be97b9ad7da-418fa424"
-            href="https://www.tiktok.com/@us_united?_t=8jh1npCRGpa&_r=1"
+            href="https://www.tiktok.com/@us.united"
             target="_blank"
             className="social-card w-inline-block"
           >

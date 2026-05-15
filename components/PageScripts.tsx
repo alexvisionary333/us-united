@@ -1,39 +1,6 @@
 import Script from "next/script";
 
-const joinFormScript = `
-$('.join-form').submit((e)=>{
-  e.preventDefault();
-  function convertFormToJSON(form) {
-    var array = $(form).serializeArray();
-    var json = {};
-    $.each(array, function () {
-      json[this.name] = this.value || "";
-    });
-    return json;
-  }
-  const form = $(e.target)
-  const data = convertFormToJSON(form)
-  $.ajax({
-    url: 'https://us-central1-us-united.cloudfunctions.net/newsletter',
-    method: "POST",
-    data: JSON.stringify({
-      email: data['EMAIL'],
-      name: data['NAME'],
-      zip: data['ZIP_CODE']
-    }),
-    headers: {
-      accept: 'text/html',
-      'content-type': 'application/json'
-    },
-    success: function () {
-      $('.success-trigger').click();
-    },
-    error: function (err) {
-      console.error(err)
-    },
-  });
-});
-`;
+// Legacy jQuery join-form handler removed — see app/api/subscribe.
 
 const klaviyoScript = `
 document.addEventListener("DOMContentLoaded", function () {
@@ -161,16 +128,11 @@ export default function PageScripts() {
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{ __html: bfcacheReloadScript }}
       />
-      <Script
-        id="join-form-handler"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{ __html: joinFormScript }}
-      />
-      <Script
-        id="klaviyo-handler"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{ __html: klaviyoScript }}
-      />
+      {/* join-form-handler and klaviyo-handler scripts removed — the
+          footer GET UNIFIED form now POSTs to /api/subscribe via a
+          React onSubmit handler, and the .concert-form Klaviyo path
+          is no longer used. Klaviyo wiring lives in /app/api/pledge
+          and /app/api/subscribe. */}
       <Script
         id="bg-video-enable"
         strategy="afterInteractive"

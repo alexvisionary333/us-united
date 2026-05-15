@@ -3,7 +3,7 @@ export default function StayConnected() {
     <div className="stay-connected">
       <img src="/images/stay-connected.svg" loading="lazy" alt="Stay connected with US United" className="image-11" />
       <a
-        href="https://www.tiktok.com/@us_united?_t=8jh1npCRGpa&_r=1"
+        href="https://www.tiktok.com/@us.united"
         target="_blank"
         className="btn_social w-inline-block"
       >

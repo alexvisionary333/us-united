@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getSiteConfig } from "../../lib/data";
+import JoinForm from "./JoinForm";
 
 const pageDescription = "We ask Americans to take just 30 minutes, once per month, to join a small group conversation around a thought-provoking topic provided by US United. Join the dialogue and break out of your daily routine and box to re-engage and reconnect with those with different backgrounds from our own.";
 
@@ -86,10 +87,10 @@ export default function ThirtyForUsPage() {
       <section id="our-mission" data-w-id="9a91154c-4226-6b9d-5c5b-39e0f8d12541" className="section mission white">
         <div className="container w-container">
           <div className="text-block-8">
-            <strong>Did you know that in 2018, Oprah got 14 voters in Grand Rapids, Michigan together - 7 who voted for Trump and 7 who did not - to discuss current political events?<br /></strong>
+            <strong>Did you know that in 2018, Oprah got 14 voters in Grand Rapids, Michigan together — 7 who voted for Trump and 7 who did not — to discuss current political events?<br /></strong>
             <br />She saw division up close.<br /><br />
-            Oprah and her team never intended to go back to Grand Rapids. But then she learned that, after disagreeing on virtually everything, the group stayed in close touch. Members from opposite sides of the divide actually became friends, organizing outings and talking every day in  a private facebook chat group. <br /><br />
-            <strong>This inspired US United…..we can all do this.</strong>
+            Oprah and her team never intended to go back to Grand Rapids. But then she learned that, after disagreeing on virtually everything, the group stayed in close touch. Members from opposite sides of the divide actually became friends, organizing outings and talking every day in a private Facebook chat group.<br /><br />
+            <strong>This inspired US United. We can all come together to find unity despite our differences.</strong>
           </div>
         </div>
       </section>
@@ -98,33 +99,8 @@ export default function ThirtyForUsPage() {
         <div className="container w-container">
           <h1 className="heading-11 _30-for-us">Join the conversation</h1>
         </div>
-        <p className="paragraph">Sign up with your email or mobile number.  We will send you a link to join our next 30 For US video call.  And soon, we will also offer 30 For US in person.</p>
-        <div className="form-block-2 w-form">
-          <form
-            id="form-30-for-us"
-            name="email-form"
-            data-name="Email Form"
-            method="POST"
-            action="/api/email-signup"
-            data-wf-page-id="62c83d8d82bdab1f8ddf0752"
-            data-wf-element-id="54052411-d6c3-a69d-34ca-5461ffb889ce"
-          >
-            <label htmlFor="NAME-3">Name</label>
-            <input className="text-field w-input" maxLength={256} name="NAME" data-name="NAME" placeholder="" type="text" id="NAME-3" required />
-            <label htmlFor="ZIP_CODE-2">Zip Code</label>
-            <input className="text-field-2 w-input" maxLength={256} name="ZIP_CODE" data-name="ZIP_CODE" placeholder="" type="text" id="ZIP_CODE-2" required />
-            <label htmlFor="EMAIL-3">Email Address</label>
-            <input className="text-field-3 w-input" maxLength={256} name="EMAIL" data-name="EMAIL" placeholder="" type="email" id="EMAIL-3" required />
-            <input className="hidden-feild w-input" maxLength={256} name="30-for-us" data-hidden="30-for-us" data-name="30-for-us" placeholder="Example Text" type="text" id="30-for-us" />
-            <input type="submit" data-wait="Please wait..." className="submit orange w-button" value="Submit" />
-          </form>
-          <div className="success-message-2 w-form-done">
-            <div className="text-block-9">Thank you! Your submission has been received!</div>
-          </div>
-          <div className="w-form-fail">
-            <div>Oops! Something went wrong while submitting the form.</div>
-          </div>
-        </div>
+        <p className="paragraph">Sign up with your email or mobile number. We will send you a link to join our next 30 For US video call.</p>
+        <JoinForm />
       </section>
 
     </>

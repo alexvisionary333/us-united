@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 
 // Routes where the GET UNIFIED / WALK WITH US signup block is suppressed
@@ -10,6 +11,43 @@ const HIDE_GET_UNIFIED_ON: ReadonlySet<string> = new Set(["/unity-seats"]);
 export default function SiteFooter() {
   const pathname = usePathname();
   const showGetUnified = !HIDE_GET_UNIFIED_ON.has(pathname ?? "");
+
+  const [name, setName] = useState("");
+  const [zip, setZip] = useState("");
+  const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+
+  const onFooterSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (submitting) return;
+    setSubmitting(true);
+    setStatus("idle");
+    try {
+      const res = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim() || undefined,
+          email: email.trim(),
+          zip: zip.trim() || undefined,
+          source: "Footer",
+        }),
+      });
+      if (res.ok) {
+        setStatus("success");
+        setName("");
+        setZip("");
+        setEmail("");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <section
@@ -29,83 +67,69 @@ export default function SiteFooter() {
           <h2 className="get-unified">GET UNIFIED!</h2>
           <p>WALK WITH US</p>
           <div className="form-block w-form">
-            <form
-              id="join-form"
-              name="wf-form-Join-The-Movement"
-              data-name="Join The Movement"
-              method="POST"
-              action="/api/email-signup"
-              className="join-form"
-              data-wf-page-id="60ed5f372f8585cd9e35d725"
-              data-wf-element-id="97429ff3-392f-a108-0686-7686bd1f7944"
-            >
-              <input
-                className="input w-input"
-                maxLength={256}
-                name="NAME"
-                data-name="NAME"
-                placeholder="Name"
-                type="text"
-                id="NAME-2"
-                required
-              />
-              <input
-                className="input zip w-input"
-                maxLength={256}
-                name="ZIP_CODE"
-                data-name="ZIP_CODE"
-                placeholder="Zip Code"
-                type="text"
-                id="ZIP_CODE"
-                required
-              />
-              <input
-                className="input email w-input"
-                maxLength={256}
-                name="EMAIL"
-                data-name="EMAIL"
-                placeholder="Email Address"
-                type="email"
-                id="EMAIL-2"
-                required
-              />
-              <input
-                type="submit"
-                data-wait="..."
-                className="submit w-button"
-                value="Join"
-              />
-            </form>
-            <div className="success-message w-form-done">
-              <div
-                data-is-ix2-target="1"
-                className="lottie-animation"
-                data-w-id="d2d823e7-29fd-6eb0-1cdd-b63b986f9763"
-                data-animation-type="lottie"
-                data-src="/documents/icn_check.json"
-                data-loop="0"
-                data-direction="1"
-                data-autoplay="0"
-                data-renderer="svg"
-                data-default-duration="3.036369579362504"
-                data-duration="0"
-                data-loading="eager"
-              ></div>
-              <div
-                data-w-id="1ea40d71-bd93-d8cd-1518-2591a28d3a2f"
-                className="success-trigger"
-              ></div>
-              <p>Thank you for joining US United! Your details have been received!</p>
-            </div>
-            <div className="form-success-error w-form-fail">
-              <div>Oops! Something went wrong while adding your details. Please try again.</div>
-            </div>
+            {status === "success" ? (
+              <div className="success-message w-form-done" style={{ display: "block" }}>
+                <p>Thank you for joining US United! Your details have been received!</p>
+              </div>
+            ) : (
+              <form
+                id="join-form"
+                name="wf-form-Join-The-Movement"
+                onSubmit={onFooterSubmit}
+                className="join-form"
+              >
+                <input
+                  className="input w-input"
+                  maxLength={256}
+                  name="NAME"
+                  placeholder="Name"
+                  type="text"
+                  id="NAME-2"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+                <input
+                  className="input zip w-input"
+                  maxLength={256}
+                  name="ZIP_CODE"
+                  placeholder="Zip Code"
+                  type="text"
+                  id="ZIP_CODE"
+                  value={zip}
+                  onChange={(e) => setZip(e.target.value)}
+                  required
+                />
+                <input
+                  className="input email w-input"
+                  maxLength={256}
+                  name="EMAIL"
+                  placeholder="Email Address"
+                  type="email"
+                  id="EMAIL-2"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+                <input
+                  type="submit"
+                  className="submit w-button"
+                  value={submitting ? "..." : "Join"}
+                  aria-disabled={submitting}
+                />
+              </form>
+            )}
+            {status === "error" ? (
+              <div className="form-success-error w-form-fail" style={{ display: "block" }}>
+                <div>Oops! Something went wrong while adding your details. Please try again.</div>
+              </div>
+            ) : null}
           </div>
         </>
       ) : null}
       <div className="footer_social-links">
         <a
-          href="https://www.tiktok.com/@us_united?_t=8jh1npCRGpa&_r=1"
+          href="https://www.tiktok.com/@us.united"
           target="_blank"
           className="btn_social w-inline-block"
         >

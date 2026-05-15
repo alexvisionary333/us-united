@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SubscribeForm from "../../components/SubscribeForm";
 
 export const metadata: Metadata = {
   title: "Unity Seats | US United",
@@ -138,7 +139,7 @@ export default function UnitySeatsPage() {
                   "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
               },
               {
-                title: "Angels",
+                title: "Los Angeles Angels",
                 src: "https://www.youtube.com/embed/j7bg_lshEpI",
                 allow:
                   "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
@@ -214,57 +215,16 @@ export default function UnitySeatsPage() {
             Sign up to be the first to know about upcoming Unity Seats events near you.
           </p>
           <div className="form-block w-form" style={{ marginTop: "3vw" }}>
-            <form
-              id="unity-seats-signup"
-              name="wf-form-Unity-Seats-Signup"
-              data-name="Unity Seats Signup"
-              method="POST"
-              action="/api/email-signup"
-              className="join-form"
-            >
-              <input
-                className="input w-input"
-                maxLength={256}
-                name="NAME"
-                data-name="NAME"
-                placeholder="Name"
-                type="text"
-                id="UNITY-SEATS-NAME"
-                required
-              />
-              <input
-                className="input zip w-input"
-                maxLength={256}
-                name="ZIP_CODE"
-                data-name="ZIP_CODE"
-                placeholder="Zip Code"
-                type="text"
-                id="UNITY-SEATS-ZIP"
-                required
-              />
-              <input
-                className="input email w-input"
-                maxLength={256}
-                name="EMAIL"
-                data-name="EMAIL"
-                placeholder="Email Address"
-                type="email"
-                id="UNITY-SEATS-EMAIL"
-                required
-              />
-              <input
-                type="submit"
-                data-wait="..."
-                className="submit w-button"
-                value="Join"
-              />
-            </form>
-            <div className="success-message w-form-done">
-              <p>Thank you for joining US United! Your details have been received!</p>
-            </div>
-            <div className="form-success-error w-form-fail">
-              <div>Oops! Something went wrong while adding your details. Please try again.</div>
-            </div>
+            <SubscribeForm
+              source="Unity Seats"
+              formClassName="join-form"
+              nameClassName="input w-input"
+              zipClassName="input zip w-input"
+              emailClassName="input email w-input"
+              submitClassName="submit w-button"
+              submitValue="Join"
+              successMessage="Thanks for signing up! We'll let you know about upcoming Unity Seats events."
+            />
           </div>
         </div>
       </section>

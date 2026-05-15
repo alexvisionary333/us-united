@@ -6,9 +6,8 @@
 // blue defaults. All visual styling comes from the scoped .pledge-*
 // classes in the <style> block below.
 //
-// Submission is currently SIMULATED. When Adam ships Klaviyo keys,
-// replace the body of handleSubmit() with a real fetch('/api/pledge')
-// POST. Success state + share modal flow stay identical.
+// On submit, POSTs to /api/pledge which subscribes the email to the
+// "Unity Pledge Takers" list in Klaviyo (KLAVIYO_PLEDGE_LIST_ID).
 
 import { useState } from "react";
 import ShareModal from "./ShareModal";
@@ -163,16 +162,43 @@ export default function PledgeForm() {
   const [zip, setZip] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const canSubmit =
-    agreed && fullName.trim().length > 0 && /\S+@\S+\.\S+/.test(email);
+    !submitting &&
+    agreed &&
+    fullName.trim().length > 0 &&
+    /\S+@\S+\.\S+/.test(email);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!canSubmit) return;
-    // TODO: replace simulated submit with real /api/pledge POST when Klaviyo is wired
-    setSubmitted(true);
-    setModalOpen(true);
+    setSubmitting(true);
+    setErrorMsg(null);
+    try {
+      const res = await fetch("/api/pledge", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          fullName: fullName.trim(),
+          email: email.trim(),
+          phone: phone.trim() || undefined,
+          zip: zip.trim() || undefined,
+        }),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        setErrorMsg(data.error || "Something went wrong, please try again");
+        setSubmitting(false);
+        return;
+      }
+      setSubmitted(true);
+      setModalOpen(true);
+    } catch {
+      setErrorMsg("Something went wrong, please try again");
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -314,8 +340,25 @@ export default function PledgeForm() {
             aria-disabled={!canSubmit}
             className="pledge-submit"
           >
-            Take the Pledge
+            {submitting ? "Submitting…" : "Take the Pledge"}
           </button>
+
+          {errorMsg ? (
+            <div
+              role="alert"
+              style={{
+                marginTop: 4,
+                color: "#fff",
+                background: "rgba(0,0,0,0.25)",
+                padding: "12px 16px",
+                fontFamily: '"Futurastd book", sans-serif',
+                fontSize: 14,
+                textAlign: "center",
+              }}
+            >
+              {errorMsg}
+            </div>
+          ) : null}
         </form>
       </div>
     </>

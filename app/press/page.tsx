@@ -9,19 +9,21 @@ export const metadata: Metadata = {
 function PressRow({ item }: { item: PressItem }) {
   const hasUrl = !!item.url;
   const rowStyle: React.CSSProperties = {
-    display: "flex",
-    alignItems: "center",
-    gap: 32,
     padding: "30px 6%",
     borderBottom: "1px solid rgba(255,255,255,0.15)",
     color: "#fff",
     textDecoration: "none",
     opacity: hasUrl ? 1 : 0.5,
-    flexWrap: "wrap",
+    display: "block",
+    width: "100%",
+    maxWidth: "100%",
+    boxSizing: "border-box",
+    overflow: "hidden",
   };
 
   const titleEl = (
     <div
+      className="press-row-title"
       style={{
         fontFamily: '"Futurastd Condensed", sans-serif',
         fontWeight: 700,
@@ -29,10 +31,6 @@ function PressRow({ item }: { item: PressItem }) {
         letterSpacing: "0.04em",
         textTransform: "uppercase",
         lineHeight: 1.2,
-        flex: "1 1 0",
-        minWidth: 240,
-        overflowWrap: "break-word",
-        wordBreak: "break-word",
       }}
     >
       {item.title}
@@ -41,13 +39,12 @@ function PressRow({ item }: { item: PressItem }) {
 
   const metaEl = (
     <div
+      className="press-row-meta"
       style={{
         display: "flex",
         alignItems: "center",
         gap: 24,
         flexShrink: 0,
-        flexGrow: 0,
-        flexBasis: "auto",
       }}
     >
       <div
@@ -90,18 +87,84 @@ function PressRow({ item }: { item: PressItem }) {
         rel={isInternal ? undefined : "noopener noreferrer"}
         style={rowStyle}
       >
-        {titleEl}
-        {metaEl}
+        <div className="press-row">
+          {titleEl}
+          {metaEl}
+        </div>
       </a>
     );
   }
   return (
     <div style={rowStyle} aria-disabled="true">
-      {titleEl}
-      {metaEl}
+      <div className="press-row">
+        {titleEl}
+        {metaEl}
+      </div>
     </div>
   );
 }
+
+// Press row layout.
+// The Webflow CSS cascade and the inline styles on the title element
+// can both squash the standard wrap behavior, so the breaking rules
+// are forced with !important and use overflow-wrap: anywhere (more
+// aggressive than break-word — wraps at any character, not only when
+// no other opportunity exists).
+// All flex children get max-width: 100% to prevent intrinsic
+// min-content widths from overflowing the row in flex contexts.
+const PRESS_ROW_CSS = `
+  .press-row {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  .press-row > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .press-row .press-row-title {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal;
+    hyphens: auto;
+  }
+  @media (max-width: 1023px) {
+    .press-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .press-row .press-row-title {
+      flex: 0 0 auto;
+      width: 100%;
+      line-height: 1.3;
+    }
+    .press-row .press-row-meta {
+      width: 100%;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+    .press-row .press-row-meta > div {
+      white-space: normal !important;
+      overflow-wrap: anywhere !important;
+      max-width: 100%;
+    }
+  }
+  @media (max-width: 480px) {
+    .press-row .press-row-title {
+      line-height: 1.35;
+    }
+  }
+`;
 
 function PressGroup({ heading, items }: { heading: string; items: PressItem[] }) {
   if (items.length === 0) return null;
@@ -135,6 +198,7 @@ export default function PressPage() {
 
   return (
     <>
+      <style dangerouslySetInnerHTML={{ __html: PRESS_ROW_CSS }} />
       {/* HERO — moderate height for a content index page, purple bg. */}
       <section
         className="section"
