@@ -35,6 +35,15 @@ const SCOPED_CSS = `
     align-items: stretch;
     box-sizing: border-box;
   }
+  /* Critical: each tile is an <a>, and us-united.webflow.css:279 sets
+     a { white-space: nowrap; }. That inherits to every descendant text
+     node and forces the body copy onto a single line, which then gets
+     clipped by .unity { overflow: hidden }. Force normal wrapping on
+     every text child inside the tile. */
+  .unity-events-tiles .unity,
+  .unity-events-tiles .unity * {
+    white-space: normal;
+  }
   .unity-events-tiles .unity-title {
     width: 100%;
     font-size: clamp(22px, 2.4vw, 44px);
@@ -54,12 +63,18 @@ const SCOPED_CSS = `
     text-align: center;
     text-decoration: none;
     color: inherit;
+    overflow-wrap: break-word;
   }
   .unity-events-tiles .ue-cta-row {
     width: 100%;
     margin-top: clamp(16px, 1.8vw, 24px);
     display: flex;
     justify-content: center;
+  }
+  /* CTA stays as one unbreakable phrase — three-class selector beats
+     the .unity-events-tiles .unity * blanket above. */
+  .unity-events-tiles .unity .ue-cta {
+    white-space: nowrap;
   }
   .unity-events-tiles .ue-cta {
     display: inline-block;
