@@ -43,7 +43,7 @@ export default function AddToCalendarPage() {
             data-w-id="b16ecb48-5a6f-f06f-32ac-ee738737198f"
             className="heading-10 black _30-for-us event-title"
           >
-            30 For US - May 7th, 2026<br />
+            30 For US - July 9th, 2026<br />
             4 ET / 3 CT / 2 MT / 1 PT
           </h1>
           <div data-w-id="b16ecb48-5a6f-f06f-32ac-ee7387371991" className="text-block-8 event-desc">
@@ -53,9 +53,9 @@ export default function AddToCalendarPage() {
           </div>
         </div>
         <div className="text-block-10 calendar-start-settings">
-          <strong><em className="timezone">America/Los_Angeles</em></strong>May 7, 2026 1:00 PM<br />
+          <strong><em className="timezone">America/Los_Angeles</em></strong>July 9, 2026 1:00 PM<br />
         </div>
-        <div className="text-block-10 calendar-end-settings">May 7, 2026 1:45 PM<br /></div>
+        <div className="text-block-10 calendar-end-settings">July 9, 2026 1:45 PM<br /></div>
         <div className="text-block-10 hidden-feild">
           Time Zone: <strong className="event-timezone">America/Los_Angeles</strong><br />
         </div>
@@ -65,12 +65,12 @@ export default function AddToCalendarPage() {
           <a cal-platform="outlook" href="#" className="button-3 w-button">Add to Outlook Calendar</a>
         </div>
         <div className="text-block-10">
-          Start Time: <strong className="event-start-time"> May 7th, 2026 1:00 PM </strong>
+          Start Time: <strong className="event-start-time"> July 9th, 2026 1:00 PM </strong>
           <strong><em className="timezone">PST</em></strong><br />
           (2:00pm <strong>MST</strong> / 3:00pm <strong>CST</strong> / 4:00pm <strong>EST</strong>)<br />
         </div>
         <div className="text-block-10">
-          End Time:<strong className="event-end-time">May 7th, 2026 1:45 PM</strong>(2:45pm <strong>MST</strong> / 3:45pm <strong>CST</strong> / 4:45pm <strong>EST</strong>)<br />
+          End Time:<strong className="event-end-time">July 9th, 2026 1:45 PM</strong>(2:45pm <strong>MST</strong> / 3:45pm <strong>CST</strong> / 4:45pm <strong>EST</strong>)<br />
         </div>
       </section>
 
