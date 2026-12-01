@@ -61,10 +61,11 @@ const CSS = `
 .bta-hero__media img {
   display: block;
   width: 100%;
-  max-width: 480px;
+  max-width: 560px;
+  max-height: 672px;
+  height: auto;
   margin-left: auto;
-  border-radius: 24px;
-  object-fit: cover;
+  object-fit: contain;
 }
 @media (max-width: 767px) {
   .bta-hero {
@@ -90,7 +91,6 @@ export default function BreakTheAlgorithmHero() {
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="bta-hero__inner">
         <div>
-          <div className="bta-hero__eyebrow">{bta.eyebrow}</div>
           <h1>Take back your feed.</h1>
           <p className="bta-hero__sub">
             64% of Americans think social media divides us more than it
@@ -108,8 +108,8 @@ export default function BreakTheAlgorithmHero() {
         </div>
         <div className="bta-hero__media">
           <img
-            src="/images/uploads/break-the-algorithm/hero-placeholder.png"
-            alt="Hands holding a phone that reads: The algorithm controls you"
+            src="/images/uploads/break-the-algorithm/hero-campaign.jpg"
+            alt="It's time to Break the Algorithm: hands holding a phone that reads 'The algorithm controls you'"
             loading="eager"
           />
         </div>

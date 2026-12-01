@@ -93,16 +93,19 @@ border: .5px solid red;
 
 
 // While the Break the Algorithm hero is on top, the original
-// "UNITY Starts With US" hero sits one section down in the off-white
-// palette used by the "What We Do" section.
+// "UNITY Starts With US" hero sits one section down in a
+// warm beige that matches the campaign image's background (design option 4).
 const movedHeroStyle = `
 .moved-hero .section.logo-entrance,
 .moved-hero .section.start-tablet {
-  background-color: #f5f5f5;
+  background-color: #efeae0;
   color: #000;
 }
 .moved-hero .heading-14 { color: #000; }
-.moved-hero .text-outline.outline-white { -webkit-text-stroke-color: #000; }
+.moved-hero .text-outline.outline-white {
+  color: transparent;
+  -webkit-text-stroke-color: #000;
+}
 .moved-hero .button.button-cta {
   background-color: var(--blue-violet);
   color: #fff;
