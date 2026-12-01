@@ -185,7 +185,7 @@ export default function MovedUnityHero() {
           <h2>
             UNITY <span className="uh__outline">Starts</span> With US.
           </h2>
-          <a href="/unity-pledge" className="button button-cta w-button">
+          <a href="/break-the-algorithm" className="button button-cta w-button">
             Take the unity Pledge
           </a>
         </div>

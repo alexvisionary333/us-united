@@ -314,7 +314,7 @@ export default function UnityInActionRoadTripPage() {
       </section>
 
       {/* TAKE THE PLEDGE — replaces the prior Share to Social / image
-          download modal. Brand purple, centered CTA → /unity-pledge. */}
+          download modal. Brand purple, centered CTA → /break-the-algorithm. */}
       <section
         className="section"
         style={{
@@ -355,7 +355,7 @@ export default function UnityInActionRoadTripPage() {
             Unity Pledge and help Change the Algorithm.
           </p>
           <a
-            href="/unity-pledge"
+            href="/break-the-algorithm"
             style={{
               display: "inline-block",
               padding: "16px 36px",

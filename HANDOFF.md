@@ -91,7 +91,7 @@ These items are pending external deliverables. When you get them, ping us or use
 
 Every email form on the site writes into Klaviyo automatically:
 
-- The **Unity Pledge form** writes to the **"Unity Pledge Takers"** list
+- The old **Unity Pledge form** (/unity-pledge) has been retired and no longer writes to the **"Unity Pledge Takers"** list. Pledges now happen in the Break the Algorithm pledge app (Unity Hub), linked from /break-the-algorithm. Old /unity-pledge links forward to /break-the-algorithm (see `next.config.ts`).
 - The **GET UNIFIED footer**, **Discover Unity Seats**, and **30 For US** forms all write to a single **"Email Subscribers"** list
 
 Each subscriber profile has a `source` custom property identifying which form they came from (e.g. `Footer`, `Unity Seats`, `30 For US`). Inside Klaviyo you can filter the Email Subscribers list by `source` to see signups per form without needing separate lists.

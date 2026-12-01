@@ -131,8 +131,8 @@ export default function PageScripts() {
       {/* join-form-handler and klaviyo-handler scripts removed — the
           footer GET UNIFIED form now POSTs to /api/subscribe via a
           React onSubmit handler, and the .concert-form Klaviyo path
-          is no longer used. Klaviyo wiring lives in /app/api/pledge
-          and /app/api/subscribe. */}
+          is no longer used. Klaviyo wiring lives in
+          /app/api/subscribe. */}
       <Script
         id="bg-video-enable"
         strategy="afterInteractive"

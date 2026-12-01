@@ -76,7 +76,7 @@ export default function NationalUnityDayPage() {
       </section>
 
       {/* TAKE THE PLEDGE — replaces the prior Unity Pledge in Action /
-          share modal. Brand purple, centered CTA → /unity-pledge. */}
+          share modal. Brand purple, centered CTA → /break-the-algorithm. */}
       <section
         className="section"
         style={{
@@ -117,7 +117,7 @@ export default function NationalUnityDayPage() {
             Unity Pledge and help Change the Algorithm.
           </p>
           <a
-            href="/unity-pledge"
+            href="/break-the-algorithm"
             style={{
               display: "inline-block",
               padding: "16px 36px",

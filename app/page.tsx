@@ -240,7 +240,7 @@ export default function Home() {
             <h1 className="heading-14">
               UNITY <span className="text-outline outline-white">Starts</span> With US.
             </h1>
-            <a href="/unity-pledge" className="button button-cta w-button">
+            <a href="/break-the-algorithm" className="button button-cta w-button">
               Take the unity Pledge
             </a>
           </div>

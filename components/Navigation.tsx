@@ -23,7 +23,6 @@ const WHO_WE_ARE_ITEMS: DropdownItem[] = [
 ];
 
 const PROGRAMS_ITEMS: DropdownItem[] = [
-  { label: "Break the Algorithm", href: "/break-the-algorithm" },
   { label: "Holiday Spectacular", href: "/holiday-spectacular" },
   { label: "National Unity Day", href: "/us-national-unity-day" },
   { label: "Unity in Action Road Trip", href: "/unity-in-action-road-trip" },
@@ -175,7 +174,7 @@ export default function Navigation() {
       </a>
       <div className="links-wrapper">
         <NavDropdown label="WHO WE ARE" items={WHO_WE_ARE_ITEMS} />
-        <a href="/unity-pledge" className="nav-link">PLEDGE</a>
+        <a href="/break-the-algorithm" className="nav-link">BREAK THE ALGORITHM</a>
         <a href="/unity-seats" className="nav-link">UNITY SEATS</a>
         <a href="/30-for-us" className="nav-link">30 FOR US</a>
         <a href="/sheriff-unity-network" className="nav-link">SUN</a>

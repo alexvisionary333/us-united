@@ -30,7 +30,7 @@ const ITEMS: Item[] = [
       { label: "Press", href: "/press" },
     ],
   },
-  { kind: "link", label: "Pledge", href: "/unity-pledge" },
+  { kind: "link", label: "Break the Algorithm", href: "/break-the-algorithm" },
   { kind: "link", label: "Unity Seats", href: "/unity-seats" },
   { kind: "link", label: "30 For US", href: "/30-for-us" },
   { kind: "link", label: "SUN", href: "/sheriff-unity-network" },
@@ -38,7 +38,6 @@ const ITEMS: Item[] = [
     kind: "submenu",
     label: "Programs",
     items: [
-      { label: "Break the Algorithm", href: "/break-the-algorithm" },
       { label: "Holiday Spectacular", href: "/holiday-spectacular" },
       { label: "National Unity Day", href: "/us-national-unity-day" },
       { label: "Unity in Action Road Trip", href: "/unity-in-action-road-trip" },

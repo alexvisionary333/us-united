@@ -270,7 +270,7 @@ export default function BreakTheAlgorithmPage() {
         <div className="bta-wrap">
           <div>
             <h2 className="bta-h2">Ready to take back your feed?</h2>
-            <p>Take the pledge and get each week&apos;s task starting Dec 12.</p>
+            <p>Take the pledge and get each week&apos;s task.</p>
           </div>
           <PledgeButton href={bta.pledge_url} />
         </div>
