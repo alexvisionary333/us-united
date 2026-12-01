@@ -23,6 +23,7 @@ const WHO_WE_ARE_ITEMS: DropdownItem[] = [
 ];
 
 const PROGRAMS_ITEMS: DropdownItem[] = [
+  { label: "Break the Algorithm", href: "/break-the-algorithm" },
   { label: "Holiday Spectacular", href: "/holiday-spectacular" },
   { label: "National Unity Day", href: "/us-national-unity-day" },
   { label: "Unity in Action Road Trip", href: "/unity-in-action-road-trip" },

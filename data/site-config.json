@@ -22,5 +22,14 @@
       "/holiday-spectacular and homepage references mentioning the date"
     ],
     "_instructions": "To update the next National Unity Day date, edit the values above. Every place that displays this date reads from this file."
+  },
+  "break_the_algorithm": {
+    "pledge_url": "https://bta.us-united.org/?src=website",
+    "show_homepage_hero": true,
+    "eyebrow": "THE SOCIAL MEDIA RESET · DEC 12 – JAN 18",
+    "finale_date": "Jan 18, 2027",
+    "instagram_url": "https://www.instagram.com/US_United_Org/",
+    "tiktok_url": "https://www.tiktok.com/@us.united",
+    "_instructions": "pledge_url is used by every 'Take the pledge' button (homepage hero + /break-the-algorithm). Set show_homepage_hero to false when the campaign ends to put the original 'UNITY Starts With US' hero back on top."
   }
 }

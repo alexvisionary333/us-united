@@ -52,9 +52,19 @@ export interface NationalUnityDayConfig {
   year: number;
 }
 
+export interface BreakTheAlgorithmConfig {
+  pledge_url: string;
+  show_homepage_hero: boolean;
+  eyebrow: string;
+  finale_date: string;
+  instagram_url: string;
+  tiktok_url: string;
+}
+
 export interface SiteConfig {
   "30_for_us": ThirtyForUsConfig;
   national_unity_day: NationalUnityDayConfig;
+  break_the_algorithm: BreakTheAlgorithmConfig;
 }
 
 export function getManagement(): Person[] {

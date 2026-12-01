@@ -38,6 +38,7 @@ const ITEMS: Item[] = [
     kind: "submenu",
     label: "Programs",
     items: [
+      { label: "Break the Algorithm", href: "/break-the-algorithm" },
       { label: "Holiday Spectacular", href: "/holiday-spectacular" },
       { label: "National Unity Day", href: "/us-national-unity-day" },
       { label: "Unity in Action Road Trip", href: "/unity-in-action-road-trip" },

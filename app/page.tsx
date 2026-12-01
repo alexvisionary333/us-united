@@ -1,6 +1,7 @@
 import Script from "next/script";
 import InitialsAvatar from "../components/InitialsAvatar";
 import TeamHeaderCard from "../components/TeamHeaderCard";
+import BreakTheAlgorithmHero from "../components/BreakTheAlgorithmHero";
 import {
   getManagement,
   getChampions,
@@ -55,6 +56,12 @@ function TeamMemberCard({ person }: { person: Person }) {
 }
 
 const wEmbedStyle = `
+/* The "UNITY Starts With US" overlay starts translated far off-screen
+   (Webflow IX2) and was widening the page on phones, pushing the menu
+   button out of view. Clip it to its own section. */
+.section.logo-entrance {
+overflow-x: clip;
+}
 .text-outline {
 -webkit-text-stroke-width: 2px;
 }
@@ -81,6 +88,24 @@ const wEmbedStyle = `
 }
 /*{
 border: .5px solid red;
+}
+`;
+
+
+// While the Break the Algorithm hero is on top, the original
+// "UNITY Starts With US" hero sits one section down in the off-white
+// palette used by the "What We Do" section.
+const movedHeroStyle = `
+.moved-hero .section.logo-entrance,
+.moved-hero .section.start-tablet {
+  background-color: #f5f5f5;
+  color: #000;
+}
+.moved-hero .heading-14 { color: #000; }
+.moved-hero .text-outline.outline-white { -webkit-text-stroke-color: #000; }
+.moved-hero .button.button-cta {
+  background-color: var(--blue-violet);
+  color: #fff;
 }
 `;
 
@@ -162,12 +187,20 @@ export default function Home() {
   const management = getManagement();
   const champions = getChampions();
   const cfg = getSiteConfig()["30_for_us"];
+  const showBtaHero = getSiteConfig().break_the_algorithm.show_homepage_hero;
   const nextSession = `NEXT SESSION: ${cfg.next_session_date}, ${cfg.next_session_time_edt} / ${cfg.next_session_time_cdt} / ${cfg.next_session_time_mdt} or ${cfg.next_session_time_pdt}`;
   return (
     <>
       <div className="w-embed">
         <style dangerouslySetInnerHTML={{ __html: wEmbedStyle }} />
+        {showBtaHero ? (
+          <style dangerouslySetInnerHTML={{ __html: movedHeroStyle }} />
+        ) : null}
       </div>
+
+      {showBtaHero ? <BreakTheAlgorithmHero /> : null}
+
+      <div className={showBtaHero ? "moved-hero" : undefined}>
 
       <section id="home" className="section logo-entrance">
         <div className="logo_wrapper">
@@ -297,6 +330,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      </div>
 
       <section
         id="our-mission"
