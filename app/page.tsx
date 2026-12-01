@@ -2,6 +2,7 @@ import Script from "next/script";
 import InitialsAvatar from "../components/InitialsAvatar";
 import TeamHeaderCard from "../components/TeamHeaderCard";
 import BreakTheAlgorithmHero from "../components/BreakTheAlgorithmHero";
+import MovedUnityHero from "../components/MovedUnityHero";
 import {
   getManagement,
   getChampions,
@@ -92,26 +93,6 @@ border: .5px solid red;
 `;
 
 
-// While the Break the Algorithm hero is on top, the original
-// "UNITY Starts With US" hero sits one section down in a
-// warm beige that matches the campaign image's background (design option 4).
-const movedHeroStyle = `
-.moved-hero .section.logo-entrance,
-.moved-hero .section.start-tablet {
-  background-color: #efeae0;
-  color: #000;
-}
-.moved-hero .heading-14 { color: #000; }
-.moved-hero .text-outline.outline-white {
-  color: transparent;
-  -webkit-text-stroke-color: #000;
-}
-.moved-hero .button.button-cta {
-  background-color: var(--blue-violet);
-  color: #fff;
-}
-`;
-
 const noscriptBgVideoStyle = `
   [data-wf-bgvideo-fallback-img] {
     display: none;
@@ -196,14 +177,14 @@ export default function Home() {
     <>
       <div className="w-embed">
         <style dangerouslySetInnerHTML={{ __html: wEmbedStyle }} />
-        {showBtaHero ? (
-          <style dangerouslySetInnerHTML={{ __html: movedHeroStyle }} />
-        ) : null}
       </div>
 
       {showBtaHero ? <BreakTheAlgorithmHero /> : null}
 
-      <div className={showBtaHero ? "moved-hero" : undefined}>
+      {showBtaHero ? (
+        <MovedUnityHero />
+      ) : (
+      <>
 
       <section id="home" className="section logo-entrance">
         <div className="logo_wrapper">
@@ -334,7 +315,8 @@ export default function Home() {
         </div>
       </section>
 
-      </div>
+      </>
+      )}
 
       <section
         id="our-mission"

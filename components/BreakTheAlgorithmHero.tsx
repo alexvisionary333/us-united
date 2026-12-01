@@ -93,9 +93,9 @@ export default function BreakTheAlgorithmHero() {
         <div>
           <h1>Take back your feed.</h1>
           <p className="bta-hero__sub">
-            64% of Americans think social media divides us more than it
-            unites us.
-            <small>Source: NBC News poll</small>
+            79% of Americans think social media has made us more divided
+            politically.
+            <small>Source: Pew Research Center</small>
           </p>
           <a
             href={bta.pledge_url}
