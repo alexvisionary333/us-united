@@ -63,6 +63,32 @@ const wEmbedStyle = `
 .section.logo-entrance {
 overflow-x: clip;
 }
+/* Phones only: give stacked headings room so they don't run into the
+   next block. Desktop/tablet layouts are untouched. */
+@media only screen and (max-width: 767px) {
+#unity-seats.section.unity-seats-unity {
+height: auto;
+min-height: 80vh;
+padding-bottom: calc(25vw + 24px);
+}
+#unity-seats .form-logo-wrapper {
+margin-bottom: 32px;
+}
+#unity-seats .unity-seats-sub-header {
+margin-top: 8px;
+margin-bottom: 16px;
+}
+[id="30-for-us"] .heading-10._30-for-us {
+margin-bottom: 28px;
+}
+[id="30-for-us"] .text-block-11 {
+padding-left: 20px;
+padding-right: 20px;
+}
+#careers .section-header.small-careers {
+padding-left: 29px;
+}
+}
 .text-outline {
 -webkit-text-stroke-width: 2px;
 }
