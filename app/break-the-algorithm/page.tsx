@@ -97,7 +97,7 @@ const CSS = `
   color: #fff; font-weight: 700; text-transform: uppercase; text-decoration: underline;
   text-underline-offset: 4px;
 }
-.bta-hero2 img { display: block; width: 100%; max-width: 460px; margin-left: auto; border-radius: 24px; }
+.bta-hero2 img { display: block; width: 100%; max-width: 560px; max-height: 672px; height: auto; margin-left: auto; object-fit: contain; }
 
 /* 2. Stat band */
 .bta-stat { background: #000; color: #fff; padding-top: 48px; padding-bottom: 48px; }
@@ -229,8 +229,8 @@ export default function BreakTheAlgorithmPage() {
             </div>
           </div>
           <img
-            src="/images/uploads/break-the-algorithm/hero-placeholder.png"
-            alt="Hands holding a phone that reads: The algorithm controls you"
+            src="/images/uploads/break-the-algorithm/hero-campaign.jpg"
+            alt="It's time to Break the Algorithm: hands holding a phone that reads 'The algorithm controls you'"
             loading="eager"
           />
         </div>
