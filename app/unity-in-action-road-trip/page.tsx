@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getSiteConfig } from "../../lib/data";
 
 export const metadata: Metadata = {
   title: "Unity in Action — Road Trip",
@@ -20,6 +21,7 @@ const noscriptBgVideoStyle = `
   }`;
 
 export default function UnityInActionRoadTripPage() {
+  const pledgeUrl = getSiteConfig().break_the_algorithm.pledge_url;
   return (
     <>
       <section data-w-id="d4710012-fe2e-52ab-380d-90512858ac18" className="section start auto-height">
@@ -221,7 +223,7 @@ export default function UnityInActionRoadTripPage() {
             }}
           >
             A full-length documentary capturing the Unity in Action Road Trip
-            is in production and will be released in 2026.
+            is in production and will be released in 2027.
           </p>
         </div>
       </section>
@@ -314,7 +316,7 @@ export default function UnityInActionRoadTripPage() {
       </section>
 
       {/* TAKE THE PLEDGE — replaces the prior Share to Social / image
-          download modal. Brand purple, centered CTA → /break-the-algorithm. */}
+          download modal. Brand purple, centered CTA → Unity Hub pledge (bta.us-united.org). */}
       <section
         className="section"
         style={{
@@ -355,7 +357,9 @@ export default function UnityInActionRoadTripPage() {
             Unity Pledge and help Change the Algorithm.
           </p>
           <a
-            href="/break-the-algorithm"
+            href={pledgeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             style={{
               display: "inline-block",
               padding: "16px 36px",

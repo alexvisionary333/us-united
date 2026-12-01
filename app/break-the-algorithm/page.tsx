@@ -106,12 +106,6 @@ const CSS = `
 .bta-socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .bta-socials .button { background: #000; color: #fff; }
 
-/* 6. Closing CTA */
-.bta-close { background: var(--blue-violet); color: #fff; }
-.bta-close .bta-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
-.bta-close .bta-h2 { margin: 0 0 8px; }
-.bta-close p { margin: 0; font-size: 17px; }
-
 @media (max-width: 991px) {
 }
 @media (max-width: 767px) {
@@ -262,17 +256,6 @@ export default function BreakTheAlgorithmPage() {
               </a>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* 6. Closing call to action */}
-      <section className="bta-sec bta-close">
-        <div className="bta-wrap">
-          <div>
-            <h2 className="bta-h2">Ready to take back your feed?</h2>
-            <p>Take the pledge and get each week&apos;s task.</p>
-          </div>
-          <PledgeButton href={bta.pledge_url} />
         </div>
       </section>
     </div>

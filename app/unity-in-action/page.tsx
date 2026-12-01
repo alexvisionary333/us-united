@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getSiteConfig } from "../../lib/data";
 
 export const metadata: Metadata = {
   title: "Unity in Action",
@@ -20,6 +21,7 @@ const lightboxJson = `{
 }`;
 
 export default function UnityInActionPage() {
+  const cfg = getSiteConfig()["30_for_us"];
   return (
     <>
       <section id="start" className="section hero">
@@ -48,7 +50,11 @@ export default function UnityInActionPage() {
           <a href="#footer" className="btn_fixed join w-button">join us</a>
         </div>
         <div className="text-block-11 text-block-12 text-block-13 text-block-14">
-          <strong>NEXT SESSION: MARCH 7 4pm EDT / 3 CDT / 2 MDT or 1 PDT</strong>
+          <strong>
+            NEXT SESSION: {cfg.next_session_date}, {cfg.next_session_time_edt} /{" "}
+            {cfg.next_session_time_cdt} / {cfg.next_session_time_mdt} or{" "}
+            {cfg.next_session_time_pdt}
+          </strong>
         </div>
       </section>
       <div style={{ paddingTop: "56.17021276595745%" }} className="w-video w-embed">

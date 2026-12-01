@@ -5,9 +5,21 @@
 // noise-texture.webp clipped to the glyphs — that's the existing brand
 // treatment for in-grid section headings.
 
-export default function TeamHeaderCard({ heading }: { heading: string }) {
+export default function TeamHeaderCard({
+  heading,
+  wide = false,
+}: {
+  heading: string;
+  // wide: span two grid columns so an uneven member count still fills
+  // every row (see .member--wide in app/page.tsx).
+  wide?: boolean;
+}) {
   return (
-    <div role="listitem" className="member w-dyn-item" style={{ backgroundColor: "#333" }}>
+    <div
+      role="listitem"
+      className={`member w-dyn-item${wide ? " member--wide" : ""}`}
+      style={{ backgroundColor: "#333" }}
+    >
       <div
         className="member_link w-inline-block"
         style={{ justifyContent: "flex-start" }}

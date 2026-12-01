@@ -1,14 +1,16 @@
 {
   "30_for_us": {
-    "next_session_date": "July 9th",
-    "next_session_time_edt": "4pm EDT",
-    "next_session_time_cdt": "3 CDT",
-    "next_session_time_mdt": "2 MDT",
-    "next_session_time_pdt": "1 PDT",
+    "next_session_date": "January 7th",
+    "next_session_time_edt": "4pm EST",
+    "next_session_time_cdt": "3 CST",
+    "next_session_time_mdt": "2 MST",
+    "next_session_time_pdt": "1 PST",
     "_locations_in_codebase": [
       "app/page.tsx — homepage 30 for US block",
       "app/30-for-us/page.tsx — main 30 for US page",
-      "app/30-for-us/events/page.tsx — events page"
+      "app/30-for-us/events/page.tsx — events page",
+      "app/unity-in-action/page.tsx — 30 for US block",
+      "app/30-for-us/add-to-calendar/page.tsx — dates are typed in that file (calendar widget reads the page text)"
     ],
     "_instructions": "To update the next session date for 30 for US, edit the values above. Every place on the site that displays this date reads from this file."
   },

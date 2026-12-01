@@ -117,7 +117,7 @@ const CSS = `
 }
 `;
 
-export default function MovedUnityHero() {
+export default function MovedUnityHero({ pledgeUrl }: { pledgeUrl: string }) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [inView, setInView] = useState(false);
@@ -185,7 +185,12 @@ export default function MovedUnityHero() {
           <h2>
             UNITY <span className="uh__outline">Starts</span> With US.
           </h2>
-          <a href="/break-the-algorithm" className="button button-cta w-button">
+          <a
+            href={pledgeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="button button-cta w-button"
+          >
             Take the unity Pledge
           </a>
         </div>

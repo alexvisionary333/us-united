@@ -63,6 +63,13 @@ const wEmbedStyle = `
 .section.logo-entrance {
 overflow-x: clip;
 }
+/* Champions title card spans two columns (not on single-column phones)
+   so 10 champions + the title fill every row evenly. */
+@media only screen and (min-width: 480px) {
+.team-grid .member--wide {
+grid-column: span 2;
+}
+}
 /* Phones only: give stacked headings room so they don't run into the
    next block. Desktop/tablet layouts are untouched. */
 @media only screen and (max-width: 767px) {
@@ -197,7 +204,8 @@ export default function Home() {
   const management = getManagement();
   const champions = getChampions();
   const cfg = getSiteConfig()["30_for_us"];
-  const showBtaHero = getSiteConfig().break_the_algorithm.show_homepage_hero;
+  const btaCfg = getSiteConfig().break_the_algorithm;
+  const showBtaHero = btaCfg.show_homepage_hero;
   const nextSession = `NEXT SESSION: ${cfg.next_session_date}, ${cfg.next_session_time_edt} / ${cfg.next_session_time_cdt} / ${cfg.next_session_time_mdt} or ${cfg.next_session_time_pdt}`;
   return (
     <>
@@ -208,7 +216,7 @@ export default function Home() {
       {showBtaHero ? <BreakTheAlgorithmHero /> : null}
 
       {showBtaHero ? (
-        <MovedUnityHero />
+        <MovedUnityHero pledgeUrl={btaCfg.pledge_url} />
       ) : (
       <>
 
@@ -240,7 +248,7 @@ export default function Home() {
             <h1 className="heading-14">
               UNITY <span className="text-outline outline-white">Starts</span> With US.
             </h1>
-            <a href="/break-the-algorithm" className="button button-cta w-button">
+            <a href={btaCfg.pledge_url} target="_blank" rel="noopener noreferrer" className="button button-cta w-button">
               Take the unity Pledge
             </a>
           </div>
@@ -745,7 +753,7 @@ export default function Home() {
         <div className="div-block-7">
           <div className="team-collection padding-bottom w-dyn-list">
             <div role="list" className="team-grid w-dyn-items">
-              <TeamHeaderCard heading="US UNITED CHAMPIONS" />
+              <TeamHeaderCard heading="US UNITED CHAMPIONS" wide />
               {champions.map((person) => (
                 <TeamMemberCard key={person.name} person={person} />
               ))}

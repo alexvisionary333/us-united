@@ -23,6 +23,7 @@ const proclamationLightboxJson = `{
 }`;
 
 export default function NationalUnityDayPage() {
+  const pledgeUrl = getSiteConfig().break_the_algorithm.pledge_url;
   const nud = getSiteConfig().national_unity_day;
   return (
     <>
@@ -76,7 +77,7 @@ export default function NationalUnityDayPage() {
       </section>
 
       {/* TAKE THE PLEDGE — replaces the prior Unity Pledge in Action /
-          share modal. Brand purple, centered CTA → /break-the-algorithm. */}
+          share modal. Brand purple, centered CTA → Unity Hub pledge (bta.us-united.org). */}
       <section
         className="section"
         style={{
@@ -117,7 +118,9 @@ export default function NationalUnityDayPage() {
             Unity Pledge and help Change the Algorithm.
           </p>
           <a
-            href="/break-the-algorithm"
+            href={pledgeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             style={{
               display: "inline-block",
               padding: "16px 36px",

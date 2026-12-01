@@ -154,15 +154,15 @@ export default function HolidaySpectacularPage() {
       <section className="section unity-seats-unity unity-pledge">
         <div className="overlay_2"></div>
         <h2 className="unity-seats-header holiday-spectacular-heading">
-          Sixth Annual Holiday GIVING Spectacular<br />
-          DECEMBER 13, 2025
+          Seventh Annual Holiday GIVING Spectacular<br />
+          DECEMBER 12, 2026
         </h2>
       </section>
 
       <div className="videos-wrapper margin-top test">
         <div className="section video video-content">
           <p className="cap-paragraph pledge holiday-spectacular-cap">
-            In 2025, US United partnered with 21 Sheriff’s Offices nationwide and their local communities to bring joy and support to over 5,000 families in need during the holiday season.<strong> Please join us:</strong> In 2026, the Holiday Giving Spectacular will be expanding to partner with over 50 Sheriff’s Offices across the country.<br />‍<br />
+            In 2025, US United partnered with 21 Sheriff’s Offices nationwide and their local communities to bring joy and support to over 5,000 families in need during the holiday season.<strong> Please join us in 2026</strong> as we continue to expand across the country.<br />‍<br />
             Through programs like this, US United is building unity between law enforcement and all members of their community across races, religions, and socio-economic backgrounds.
           </p>
         </div>
@@ -239,7 +239,7 @@ export default function HolidaySpectacularPage() {
       </div>
 
       <section className="section holiday-spectacular-locations">
-        <div className="unity-seats-header pledge in-action holiday-spectacular-header">2025 LOCATIONS (and growing)</div>
+        <div className="unity-seats-header pledge in-action holiday-spectacular-header">2025 LOCATIONS</div>
         <div className="locations-column w-richtext">
           <p><strong className="locations-state">ALABAMA</strong></p>
           <p className="locations-county"><strong>Jefferson County, AL / Birmingham</strong></p>
