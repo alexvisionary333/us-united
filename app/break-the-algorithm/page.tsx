@@ -7,59 +7,18 @@ export const metadata: Metadata = {
     "The Social Media Reset, Dec 12 – Jan 18. Small tasks, one week at a time. Take the pledge and take back your feed.",
 };
 
-// Week cards for "How it works". Edit the text here to change the page.
-const WEEKS = [
-  {
-    n: "01",
-    label: "Week 1",
-    title: "Reset",
-    tagline: "Let's do some cleaning",
-    tasks: [
-      "Set app time limits",
-      "Unfollow or mute 5 accounts that make you feel bad",
-      "Take scroll breaks",
-    ],
-  },
-  {
-    n: "02",
-    label: "Week 2",
-    title: "Replace",
-    tagline: "Bring in that good energy",
-    tasks: [
-      "Follow 5 accounts that make you feel good",
-      "Share good news",
-      "Pair scrolling with a healthy habit",
-    ],
-  },
-  {
-    n: "03",
-    label: "Week 3",
-    title: "Connect",
-    tagline: "Give that good energy back",
-    tasks: [
-      "Get outside",
-      "Watch a game with a rival fan",
-      "Call someone you've drifted from",
-    ],
-  },
-  {
-    n: "04",
-    label: "Week 4",
-    title: "Take Action",
-    tagline: "Make it a moment",
-    tasks: [
-      "12 hours, no social media",
-      "Volunteer and meet your neighbors",
-      "Share a pic when you're back",
-    ],
-    highlight: true,
-  },
+// "How it works" content. Edit the text here to change the page.
+const ACTIONS = [
+  "Follow positive accounts",
+  "Mute the rage",
+  "Share one good thing a week",
+  "Connect with your community",
 ];
 
 const STEPS = [
-  { title: "Take the pledge", body: "Commit to breaking the algorithm." },
+  { title: "Take the Unity Pledge", body: "Commit to breaking the algorithm." },
   { title: "Pass the purple", body: "Share it with friends." },
-  { title: "Win Unity Seats", body: "Each pass is an entry for game tickets." },
+  { title: "Win Unity Seats", body: "Every pass is an entry for 2 tickets." },
 ];
 
 const CSS = `
@@ -77,7 +36,6 @@ const CSS = `
 }
 .bta-lead { font-size: 18px; line-height: 1.5; max-width: 620px; margin: 0; }
 .bta-page .button { display: inline-flex; justify-content: center; max-width: none; }
-.bta-btn-violet { background-color: var(--blue-violet) !important; color: #fff !important; }
 
 /* 1. Hero */
 .bta-hero2 {
@@ -100,56 +58,45 @@ const CSS = `
 .bta-hero2 img { display: block; width: 100%; max-width: 560px; max-height: 672px; height: auto; margin-left: auto; object-fit: contain; }
 
 /* 2. Stat band */
-.bta-stat { background: #000; color: #fff; padding-top: 48px; padding-bottom: 48px; }
+.bta-stat { background: #f7f0da; color: #000; padding-top: 48px; padding-bottom: 48px; }
 .bta-stat .bta-wrap { display: flex; align-items: center; gap: 40px; }
-.bta-stat__num { font-size: clamp(64px, 8vw, 110px); font-weight: 700; line-height: 1; color: #b9a2f7; }
+.bta-stat__num { font-size: clamp(64px, 8vw, 110px); font-weight: 700; line-height: 1; color: var(--blue-violet); }
 .bta-stat p { font-size: clamp(18px, 2vw, 26px); line-height: 1.3; margin: 0; font-weight: 700; }
-.bta-stat small { display: block; margin-top: 8px; font-size: 13px; font-weight: 400; opacity: .75; }
+.bta-stat small { display: block; margin-top: 8px; font-size: 13px; font-weight: 400; color: #444; }
 
-/* 3. How it works */
-#how-it-works { scroll-margin-top: 80px; }
-.bta-weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 40px; }
-.bta-week {
-  position: relative; overflow: hidden; background: #fff; border-radius: 16px;
-  padding: 24px 22px 80px; min-height: 340px;
+/* 3. How it works + pledge (design option 3) */
+.bta-hiw { background: #000; color: #fff; padding-top: 96px; padding-bottom: 96px; scroll-margin-top: 80px; }
+.bta-hiw__top { display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
+.bta-hiw .bta-eyebrow { color: #b9a2f7; margin: 0; }
+.bta-hiw h2 {
+  margin: 0; font-size: clamp(44px, 6vw, 84px); line-height: 1; text-transform: uppercase;
 }
-.bta-week__label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-violet); }
-.bta-week h3 { font-size: 28px; margin: 10px 0 6px; text-transform: uppercase; }
-.bta-week__tag { font-style: italic; color: var(--blue-violet); margin: 0 0 14px; font-size: 15px; }
-.bta-week ul { list-style: none; padding: 0; margin: 0; }
-.bta-week li { position: relative; padding-left: 24px; margin-bottom: 10px; font-size: 15px; line-height: 1.35; }
-.bta-week li::before {
-  content: ""; position: absolute; left: 0; top: 2px; width: 13px; height: 13px;
-  border: 1.5px solid currentColor; border-radius: 50%;
+.bta-hiw .bta-outline { color: transparent; -webkit-text-stroke: 2px #fff; }
+.bta-hiw__lead { margin: 0; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.45; max-width: 640px; }
+.bta-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 980px; }
+.bta-chips li {
+  border: 2px solid #fff; border-radius: 999px; padding: 14px 24px; font-size: 18px; font-weight: 700;
 }
-.bta-week__num {
-  position: absolute; right: 12px; bottom: -14px; font-size: 96px; font-weight: 700;
-  line-height: 1; color: rgba(102, 35, 238, .1);
+.bta-chips li:last-child { background: var(--blue-violet); border-color: var(--blue-violet); }
+.bta-win {
+  margin-top: 80px; background: var(--blue-violet); border-radius: 20px; padding: 48px 40px;
+  display: flex; flex-direction: column; gap: 32px;
 }
-.bta-week--hi { background: var(--blue-violet); color: #fff; }
-.bta-week--hi .bta-week__label, .bta-week--hi .bta-week__tag { color: #fff; }
-.bta-week--hi .bta-week__num { color: rgba(255,255,255,.15); }
-.bta-date {
-  display: inline-block; background: #000; color: #fff; font-size: 12px; font-weight: 700;
-  letter-spacing: .06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+.bta-win h3 { margin: 0; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.02; text-transform: uppercase; color: #fff; }
+.bta-win ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px; }
+.bta-win li {
+  flex: 1 1 240px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+  border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 8px; color: #fff;
 }
-
-/* 4. Take the pledge */
-.bta-pledge { padding-top: 0; }
-.bta-pledge .bta-wrap {
-  background: #fff; border-radius: 16px; padding: 36px;
-  display: grid; grid-template-columns: 1.1fr 2fr auto; gap: 32px; align-items: center;
-}
-.bta-pledge .bta-h2 { font-size: clamp(26px, 2.6vw, 36px); margin: 0; }
-.bta-pledge__terms { font-size: 12px; color: #555; margin-top: 12px; }
-.bta-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.bta-step { background: #f5f5f5; border-radius: 12px; padding: 16px; }
-.bta-step__n { font-size: 28px; font-weight: 700; color: var(--blue-violet); line-height: 1; }
-.bta-step h4 { font-size: 16px; margin: 10px 0 4px; color: #000; }
-.bta-step p { font-size: 14px; line-height: 1.35; margin: 0; color: #333; }
+.bta-win li:last-child { background: #fff; color: #000; border-color: #fff; }
+.bta-win__n { font-size: 44px; font-weight: 700; line-height: 1; }
+.bta-win li:last-child .bta-win__n { color: var(--blue-violet); }
+.bta-win strong { font-size: 20px; font-weight: 700; text-transform: uppercase; }
+.bta-win li span:last-child { font-size: 16px; line-height: 1.4; }
+.bta-hiw__cta { display: flex; justify-content: center; padding-top: 40px; }
+.bta-hiw__cta .button { height: 60px; padding: 0 44px; font-size: 16px; }
 
 /* 5. Follow along */
-.bta-follow { padding-top: 0; }
 .bta-follow .bta-wrap {
   background: #ece6fd; border-radius: 16px; padding: 36px;
   display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center;
@@ -166,8 +113,6 @@ const CSS = `
 .bta-close p { margin: 0; font-size: 17px; }
 
 @media (max-width: 991px) {
-  .bta-weeks { grid-template-columns: repeat(2, 1fr); }
-  .bta-pledge .bta-wrap { grid-template-columns: 1fr; }
 }
 @media (max-width: 767px) {
   .bta-sec { padding: 56px 20px; }
@@ -177,11 +122,11 @@ const CSS = `
   .bta-hero2 .bta-lead { font-size: 16px; margin-bottom: 24px; }
   .bta-hero2 img { margin: 0 auto; max-height: 60vh; object-fit: cover; }
   .bta-stat .bta-wrap { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .bta-weeks { grid-template-columns: 1fr; }
-  .bta-week { min-height: 0; }
-  .bta-pledge, .bta-follow { padding-top: 0; }
-  .bta-pledge .bta-wrap, .bta-follow .bta-wrap { padding: 24px; }
-  .bta-steps { grid-template-columns: 1fr; }
+  .bta-hiw { padding-top: 64px; padding-bottom: 64px; }
+  .bta-hiw .bta-outline { -webkit-text-stroke-width: 1px; }
+  .bta-chips li { font-size: 16px; padding: 12px 20px; }
+  .bta-win { margin-top: 48px; padding: 28px 20px; }
+  .bta-follow .bta-wrap { padding: 24px; }
 }
 `;
 
@@ -248,62 +193,38 @@ export default function BreakTheAlgorithmPage() {
         </div>
       </section>
 
-      {/* 3. How it works */}
-      <section id="how-it-works" className="bta-sec">
+      {/* 3. How it works + pledge */}
+      <section id="how-it-works" className="bta-sec bta-hiw">
         <div className="bta-wrap">
-          <div className="bta-eyebrow">How it works</div>
-          <h2 className="bta-h2">Small tasks, one week at a time.</h2>
-          <p className="bta-lead">
-            Each week in January, try a few small tasks. Do what you can, then
-            share it with us.
-          </p>
-          <div className="bta-weeks">
-            {WEEKS.map((w) => (
-              <div
-                key={w.n}
-                className={`bta-week${w.highlight ? " bta-week--hi" : ""}`}
-              >
-                <div className="bta-week__label">{w.label}</div>
-                <h3>{w.title}</h3>
-                <p className="bta-week__tag">{w.tagline}</p>
-                {w.highlight ? (
-                  <div className="bta-date">{bta.finale_date}</div>
-                ) : null}
-                <ul>
-                  {w.tasks.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-                <div className="bta-week__num" aria-hidden="true">
-                  {w.n}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Take the pledge */}
-      <section className="bta-sec bta-pledge">
-        <div className="bta-wrap">
-          <div>
-            <div className="bta-eyebrow">Take the pledge</div>
-            <h2 className="bta-h2">Pledge, pass the purple, win Unity Seats.</h2>
-            <p className="bta-pledge__terms">
-              Prize terms: no travel or hotel covered; tickets usable within 12
-              months.
+          <div className="bta-hiw__top">
+            <div className="bta-eyebrow">How it works</div>
+            <h2>
+              Small actions. <span className="bta-outline">Big reset.</span>
+            </h2>
+            <p className="bta-hiw__lead">
+              A couple of minutes a week is all it takes.
             </p>
+            <ul className="bta-chips">
+              {ACTIONS.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
           </div>
-          <div className="bta-steps">
-            {STEPS.map((s, i) => (
-              <div key={s.title} className="bta-step">
-                <div className="bta-step__n">{i + 1}</div>
-                <h4>{s.title}</h4>
-                <p>{s.body}</p>
-              </div>
-            ))}
+          <div className="bta-win">
+            <h3>Pledge. Pass the purple. Win.</h3>
+            <ol>
+              {STEPS.map((st, i) => (
+                <li key={st.title}>
+                  <span className="bta-win__n">{i + 1}</span>
+                  <strong>{st.title}</strong>
+                  <span>{st.body}</span>
+                </li>
+              ))}
+            </ol>
           </div>
-          <PledgeButton href={bta.pledge_url} className="bta-btn-violet" />
+          <div className="bta-hiw__cta">
+            <PledgeButton href={bta.pledge_url} />
+          </div>
         </div>
       </section>
 
