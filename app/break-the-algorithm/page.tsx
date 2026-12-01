@@ -239,11 +239,11 @@ export default function BreakTheAlgorithmPage() {
       {/* 2. Stat band */}
       <section className="bta-sec bta-stat">
         <div className="bta-wrap">
-          <div className="bta-stat__num">64%</div>
+          <div className="bta-stat__num">79%</div>
           <p>
-            of Americans think social media is doing more to divide us than
-            unite us.
-            <small>Source: NBC News poll</small>
+            of Americans think social media has made us more divided
+            politically.
+            <small>Source: Pew Research Center</small>
           </p>
         </div>
       </section>
