@@ -278,10 +278,10 @@ export default function ContestRulesPage() {
             <p>
               <strong>Governing law and disputes.</strong> Except where
               prohibited, these Rules and any dispute arising from the
-              Sweepstakes are governed by the laws of the State of [state],
+              Sweepstakes are governed by the laws of the District of Columbia,
               without regard to conflict-of-law rules. You agree that any
-              dispute will be brought individually, and only in the state or
-              federal courts located in [county, state]. Disputes will not be
+              dispute will be brought individually, and only in the local or
+              federal courts located in Washington, D.C. Disputes will not be
               brought as a class action.
             </p>
             <p>
