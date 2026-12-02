@@ -171,8 +171,8 @@ export default function BreakTheAlgorithmPage() {
             </div>
           </div>
           <img
-            src="/images/uploads/break-the-algorithm/hero-campaign.jpg"
-            alt="It's time to Break the Algorithm: hands holding a phone that reads 'The algorithm controls you'"
+            src="/images/uploads/break-the-algorithm/take-back-your-feed.webp"
+            alt="Take back your feed"
             loading="eager"
           />
         </div>
