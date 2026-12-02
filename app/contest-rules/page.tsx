@@ -172,7 +172,7 @@ export default function ContestRulesPage() {
             </div>
             <p>
               <strong>First Prize conditions.</strong> The game must be a
-              [regular-season] home game of a team then participating in the US
+              regular-season home game of a team then participating in the US
               United Unity Seats program, in 2027, and is subject to ticket
               availability and that team&apos;s policies. The winner must choose
               the game and confirm it with Sponsor at least 30 days before game
