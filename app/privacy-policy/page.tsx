@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Blank Page",
+  title: "Privacy Policy",
   alternates: { canonical: "https://www.us-united.org/privacy-policy" },
-  openGraph: { title: "Blank Page" },
-  twitter: { title: "Blank Page" },
+  openGraph: { title: "Privacy Policy" },
+  twitter: { title: "Privacy Policy" },
 };
 
 export default function PrivacyPolicyPage() {
@@ -20,11 +20,11 @@ export default function PrivacyPolicyPage() {
       <div className="section body-content">
         <div className="container w-container">
           <div className="w-richtext">
-            <p>Effective Date: [Insert Date Posted]</p>
-            <p>US United (“<strong>US United,</strong>” “<strong>we</strong>,” “<strong>our</strong>,” or “<strong>us</strong>”), provides this privacy policy to describe how we collect, use, and share the information of individuals who visit our website at [insert URL] (the “<strong>Site</strong>”).</p>
+            <p>Effective Date: December 1, 2026</p>
+            <p>US United (“<strong>US United,</strong>” “<strong>we</strong>,” “<strong>our</strong>,” or “<strong>us</strong>”), provides this privacy policy to describe how we collect, use, and share the information of individuals who visit our website at <a href="https://www.us-united.org">www.us-united.org</a> (the “<strong>Site</strong>”).</p>
             <h3>Information Collection</h3>
             <p>When using our Site, you may voluntarily provide information about yourself, including your name, contact information, ZIP code, and any other information you choose to provide.  For example, we collect this information when you join our email list, contact us, or interact with us for any other purpose.  </p>
-            <p>We (and other entities) automatically collect information relating to your interactions with us and our Site, including browser type, IP address, pages visited and other activities on the Site, device type, and time and date of visit, and other information we collect through the use of cookies and similar technology.  See the “Digital Advertising &amp; Analytics” [Insert hyperlink to this section] section of this privacy policy to learn more about the use of this information and the choices available to you.  </p>
+            <p>We (and other entities) automatically collect information relating to your interactions with us and our Site, including browser type, IP address, pages visited and other activities on the Site, device type, and time and date of visit, and other information we collect through the use of cookies and similar technology.  See the <a href="#digital-advertising">“Digital Advertising &amp; Analytics”</a> section of this privacy policy to learn more about the use of this information and the choices available to you.  </p>
             <h3>Information Use</h3>
             <p>We may use your information for any lawful purpose, including the following:<br /></p>
             <p>• To contact you about our work and how to get involved;</p>
@@ -36,15 +36,15 @@ export default function PrivacyPolicyPage() {
             <p>• With your consent, or as otherwise disclosed at the time information is collected.</p>
             <h3>Information Sharing</h3>
             <p>We may share the information we collect with other parties, including the following:</p>
-            <p>• With third-party service providers who process information on our behalf, such as data hosting servicesand email service providers;</p>
+            <p>• With third-party service providers who process information on our behalf, such as data hosting services and email service providers;</p>
             <p>• With any affiliates or joint venture partners that we may have in the future;</p>
             <p>• As part of a corporate sale, merger, or acquisition, or other transfer of all or part of our assets, including as part of a bankruptcy proceeding;</p>
             <p>• Pursuant to a subpoena, court order, governmental inquiry, or other legal process or as otherwise required by law, to protect our rights or the rights of third parties, or to protect the safety or security of any person or entity;</p>
             <p>• With your consent or as otherwise disclosed at the time of data collection or sharing.</p>
             <p>We may share information that has been de-identified or aggregated without limitation.</p>
-            <h3>‍<strong>Digital Advertising &amp; Analytics</strong></h3>
+            <h3 id="digital-advertising"><strong>Digital Advertising &amp; Analytics</strong></h3>
             <p>We may partner with ad networks and other ad serving providers (“<strong>Advertising Providers</strong>”) that serve ads on behalf of us and others on non-affiliated platforms.  Some of those ads may be personalized, meaning that they are intended to be relevant to you based on information Advertising Providers collect about your use of the Site and other sites or apps over time, including information about relationships among different browsers and devices.  This type of advertising is known as interest-based advertising.</p>
-            <p>[US United adheres to the Digital Advertising Alliance (“<strong>DAA</strong>”) Self-Regulatory Principles in connection with this interest-based advertising activity.]  You may visit the DAA Webchoices tool at www.aboutads.info to learn more about this type of advertising and how to opt out of this advertising on websites by companies participating in the DAA self-regulatory program.  If you delete your cookies or use a different browser or mobile device, you may need to renew your opt-out choices exercised through the DAA Webchoices tool.  Note that electing to opt out will not stop advertising from appearing in your browser or applications.  It may make the ads you see less relevant to your interests.  </p>
+            <p>You may visit the Digital Advertising Alliance (“<strong>DAA</strong>”) Webchoices tool at www.aboutads.info to learn more about this type of advertising and how to opt out of this advertising on websites by companies participating in the DAA self-regulatory program.  If you delete your cookies or use a different browser or mobile device, you may need to renew your opt-out choices exercised through the DAA Webchoices tool.  Note that electing to opt out will not stop advertising from appearing in your browser or applications.  It may make the ads you see less relevant to your interests.  </p>
             <p>We may also work with third parties that collect data about your use of the Site and other sites or apps over time for non-advertising purposes.  US United uses Google Analytics and other third-party services to improve the performance of the Site and for analytics and marketing purposes.  For more information about how Google Analytics collects and uses data when you use our Site, visit <a href="http://www.google.com/policies/privacy/partners">www.google.com/policies/privacy/partners</a>, and to opt out of Google Analytics, visit <a href="https://tools.google.com/dlpage/gaoptout/">tools.google.com/dlpage/gaoptout</a>.</p>
             <p>Additionally, your browser may offer tools to limit the use of cookies or to delete cookies; however, if you use these tools, our Site may not function as intended.</p>
             <h3><strong>Third-Party Links and Tools</strong></h3>
@@ -53,7 +53,7 @@ export default function PrivacyPolicyPage() {
             <p>Your interactions with third-party companies and your use of their features are governed by the privacy policies of the companies that provide those features.  We encourage you to carefully read the privacy policies of any accounts you create and use.</p>
             <h3><strong>Your Choices</strong></h3>
             <p>To opt out of our email marketing, you can use the link provided at the bottom of each marketing message.  If you opt out of our email marketing, we will still send you messages related to our transactions and relationship with you.</p>
-            <p>For choices with respect to third-party interest-based advertising activities, please see the “Digital Advertising &amp; Analytics” section above.</p>
+            <p>For choices with respect to third-party interest-based advertising activities, please see the <a href="#digital-advertising">“Digital Advertising &amp; Analytics”</a> section above.</p>
             <h3 id="mobile-terms"><strong>Mobile Message Service Terms</strong></h3>
             <p>The US United mobile message service (the “<strong>Service</strong>”) is operated by US United (“<strong>US United</strong>”, “<strong>we</strong>”, or “<strong>us</strong>”). Your use of the Service constitutes your agreement to these terms and conditions (“<strong>Mobile Terms</strong>”). We may modify or cancel the Service or any of its features without notice. To the extent permitted by applicable law, we may also modify these Mobile Terms at any time and your continued use of the Service following the effective date of any such changes shall constitute your acceptance of such changes.</p>
             <p>By consenting to US United’s SMS/text messaging service, you agree to receive recurring SMS/text messages from and on behalf of US United through your wireless provider to the mobile number you provided, even if your mobile number is registered on any state or federal Do Not Call list. Text messages may be sent using an automatic telephone dialing system or other technology. Promotional messages may include promotions, specials, and other marketing offers (e.g., cart reminders).</p>
@@ -69,7 +69,7 @@ export default function PrivacyPolicyPage() {
             <p>If our information practices change, we will post these changes on this page.  We encourage you to visit this page periodically to learn of any updates.</p>
             <h3><strong>Contact</strong></h3>
             <p>If you have questions, comments, or concerns about this privacy policy, please contact us at:</p>
-            <p>[Insert contact information]</p>
+            <p>US United<br />Email: <a href="mailto:info@us-united.org">info@us-united.org</a></p>
             <p>‍</p>
           </div>
         </div>
