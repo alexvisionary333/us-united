@@ -199,7 +199,8 @@ export default function BreakTheAlgorithmPage() {
               Small actions. <span className="bta-outline">Big reset.</span>
             </h2>
             <p className="bta-hiw__lead">
-              A couple of minutes a week is all it takes.
+              A couple of minutes a week is all it takes to reset and
+              refresh your feed from anger to commUNITY.
             </p>
             <ul className="bta-chips">
               {ACTIONS.map((a) => (
