@@ -93,7 +93,10 @@ const CSS = `
 .bta-win li:last-child .bta-win__n { color: var(--blue-violet); }
 .bta-win strong { font-size: 20px; font-weight: 700; text-transform: uppercase; }
 .bta-win li span:last-child { font-size: 16px; line-height: 1.4; }
-.bta-hiw__cta { display: flex; justify-content: center; padding-top: 40px; }
+.bta-rules-link { margin: 16px 0 0; text-align: center; font-size: 14px; }
+.bta-rules-link a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.bta-rules-link a:hover { color: #b9a2f7; }
+.bta-hiw__cta { display: flex; justify-content: center; padding-top: 32px; }
 .bta-hiw__cta .button { height: 60px; padding: 0 44px; font-size: 16px; }
 
 /* 5. Follow along */
@@ -216,6 +219,9 @@ export default function BreakTheAlgorithmPage() {
               ))}
             </ol>
           </div>
+          <p className="bta-rules-link">
+            <a href="/contest-rules">Official Contest Rules</a>
+          </p>
           <div className="bta-hiw__cta">
             <PledgeButton href={bta.pledge_url} />
           </div>

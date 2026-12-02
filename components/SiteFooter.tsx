@@ -168,6 +168,7 @@ export default function SiteFooter() {
       <div className="footer-links">
         <a href="/terms-of-use" className="footer-link">Terms of Use</a>
         <a href="/privacy-policy" className="footer-link">Privacy Policy</a>
+        <a href="/contest-rules" className="footer-link">Contest Rules</a>
       </div>
     </section>
   );
