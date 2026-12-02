@@ -4,7 +4,7 @@ import { getSiteConfig } from "../../lib/data";
 export const metadata: Metadata = {
   title: "Break the Algorithm",
   description:
-    "The Social Media Reset, Dec 12 – Jan 18. Small tasks, one week at a time. Take the pledge and take back your feed.",
+    "The Social Media Reset, Dec 9 – Jan 18. Small actions, a couple of minutes a week. Take the pledge and take back your feed.",
 };
 
 // "How it works" content. Edit the text here to change the page.
