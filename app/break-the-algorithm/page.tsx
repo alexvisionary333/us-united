@@ -18,7 +18,7 @@ const ACTIONS = [
 const STEPS = [
   { title: "Take the Unity Pledge", body: "Commit to breaking the algorithm." },
   { title: "Pass the purple", body: "Share it with friends." },
-  { title: "Win Unity Seats", body: "Every pass is an entry for 2 tickets." },
+  { title: "Win Unity Seats", body: "Every friend who catches your pass & takes the Unity Pledge is an entry for 2 tickets." },
 ];
 
 const CSS = `
