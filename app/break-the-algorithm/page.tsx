@@ -159,7 +159,7 @@ export default function BreakTheAlgorithmPage() {
             <div className="bta-eyebrow">{bta.eyebrow}</div>
             <h1>It&apos;s time to break the algorithm.</h1>
             <p className="bta-lead">
-              Social media is controlling how we feel about one another. But
+              Social media can influence how we feel about one another. But
               it doesn&apos;t have to be this way. Take control back and make
               your feed something you actually care about.
             </p>
