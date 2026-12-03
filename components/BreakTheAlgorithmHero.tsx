@@ -58,6 +58,16 @@ const CSS = `
   display: inline-flex;
   max-width: none;
 }
+.bta-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+.bta-hero__ctas .btn {
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
 .bta-hero__media img {
   display: block;
   width: 100%;
@@ -97,14 +107,19 @@ export default function BreakTheAlgorithmHero() {
             politically.
             <small>Source: Pew Research Center</small>
           </p>
-          <a
-            href={bta.pledge_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="button button-cta w-button"
-          >
-            Take the pledge
-          </a>
+          <div className="bta-hero__ctas">
+            <a
+              href={bta.pledge_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button button-cta w-button"
+            >
+              Take the pledge
+            </a>
+            <a href="/break-the-algorithm" className="btn">
+              Learn more
+            </a>
+          </div>
         </div>
         <div className="bta-hero__media">
           <img
