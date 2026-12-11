@@ -76,7 +76,7 @@ export default function ContestRulesPage() {
             </p>
             <p>
               The Sweepstakes begins at 12:00 a.m. Mountain Time (MT) on
-              December 9, 2026 and ends at 11:59 p.m. MT on January 18, 2027
+              December 3, 2026 and ends at 11:59 p.m. MT on January 18, 2027
               (the &quot;Contest Period&quot;). Sponsor&apos;s computers are the
               official timekeeper.
             </p>
