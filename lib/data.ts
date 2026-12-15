@@ -10,6 +10,9 @@ export interface Person {
   title: string;
   linkedin: string | null;
   photo: string | null;
+  /** Set true for a photo with a white/very light background: the card turns
+      it grey so the white name and title stay readable. */
+  light_photo?: boolean;
 }
 
 export interface SUNMember {

@@ -12,7 +12,10 @@ import {
 
 function TeamMemberCard({ person }: { person: Person }) {
   return (
-    <div role="listitem" className="member w-dyn-item">
+    <div
+      role="listitem"
+      className={`member w-dyn-item${person.light_photo ? " member--light" : ""}`}
+    >
       <div className="member_link w-inline-block">
         {person.photo ? (
           // Photo is set: render only .bg-img with the real image.
@@ -62,6 +65,14 @@ const wEmbedStyle = `
    button out of view. Clip it to its own section. */
 .section.logo-entrance {
 overflow-x: clip;
+}
+/* Light-background photos (light_photo in the data): white areas turn grey
+   so the white name/title text reads, while the photo's darks stay strong. */
+.member.member--light {
+background-color: #8f8f8f;
+}
+.member.member--light .bg-img {
+mix-blend-mode: multiply;
 }
 /* Champions title card spans two columns (not on single-column phones)
    when the champion count needs it to fill rows evenly (add the wide prop to the
