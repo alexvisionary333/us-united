@@ -64,7 +64,8 @@ const wEmbedStyle = `
 overflow-x: clip;
 }
 /* Champions title card spans two columns (not on single-column phones)
-   so 10 champions + the title fill every row evenly. */
+   when the champion count needs it to fill rows evenly (add the wide prop to the
+   US UNITED CHAMPIONS header card). With 11 champions it isn't needed. */
 @media only screen and (min-width: 480px) {
 .team-grid .member--wide {
 grid-column: span 2;
@@ -753,7 +754,7 @@ export default function Home() {
         <div className="div-block-7">
           <div className="team-collection padding-bottom w-dyn-list">
             <div role="list" className="team-grid w-dyn-items">
-              <TeamHeaderCard heading="US UNITED CHAMPIONS" wide />
+              <TeamHeaderCard heading="US UNITED CHAMPIONS" />
               {champions.map((person) => (
                 <TeamMemberCard key={person.name} person={person} />
               ))}
