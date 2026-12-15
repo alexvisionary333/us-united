@@ -53,6 +53,22 @@ function TeamMemberCard({ person }: { person: Person }) {
               />
             </a>
           ) : null}
+          {person.instagram ? (
+            <a
+              href={person.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${person.name} on Instagram`}
+              className="linkedin-icon"
+            >
+              <img
+                src="/images/icn_instagram.svg"
+                loading="lazy"
+                alt="Instagram"
+                className="linkedin-img"
+              />
+            </a>
+          ) : null}
         </div>
       </div>
     </div>

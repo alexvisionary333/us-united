@@ -9,6 +9,8 @@ export interface Person {
   name: string;
   title: string;
   linkedin: string | null;
+  /** Optional Instagram profile, shown as an Instagram button on the card. */
+  instagram?: string | null;
   photo: string | null;
   /** Set true for a photo with a white/very light background: the card turns
       it grey so the white name and title stay readable. */
